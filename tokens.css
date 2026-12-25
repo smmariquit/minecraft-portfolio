@@ -7,8 +7,8 @@
   --color-ink-2: oklch(40% 0.03 200);
   --color-line: oklch(60% 0.03 200);
   --color-hair: oklch(86% 0.015 200);
-  --color-mango: oklch(81% 0.145 72);
-  --color-mango-light: oklch(86% 0.125 78);
+  --color-accent: oklch(81% 0.145 72);
+  --color-accent-light: oklch(86% 0.125 78);
   --color-link: oklch(44% 0.085 190);
   --color-wrong: oklch(50% 0.17 28);
   --font-display: "Jersey 25", ui-monospace, monospace;
@@ -29,3 +29,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 120ms;
 }
+.games { --color-bg: oklch(98.5% 0.01 185); --color-accent: oklch(82% 0.1 185); --color-accent-light: oklch(87% 0.085 185); }
+.terraria { --color-bg: oklch(98.5% 0.014 145); --color-accent: oklch(80% 0.15 145); --color-accent-light: oklch(86% 0.125 145); --color-link: oklch(43% 0.1 148); --radius: 2px; }
+.valheim { --color-bg: oklch(98.3% 0.01 240); --color-accent: oklch(80% 0.09 238); --color-accent-light: oklch(86% 0.07 238); --color-link: oklch(43% 0.1 248); --radius: 12px; }
+.zomboid { --color-bg: oklch(98.3% 0.014 108); --color-accent: oklch(81% 0.115 106); --color-accent-light: oklch(87% 0.1 106); --color-link: oklch(43% 0.08 112); --radius: 3px; }
+.rust { --color-bg: oklch(98.3% 0.01 45); --color-accent: oklch(72% 0.14 43); --color-accent-light: oklch(78% 0.115 45); --color-link: oklch(46% 0.12 38); --radius: 0; }
