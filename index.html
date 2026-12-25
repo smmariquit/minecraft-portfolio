@@ -2,295 +2,138 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stimmie — Minecraft Server Portfolio</title>
-  <meta name="description" content="I've spent the last 10 years building and managing Minecraft servers — from small friend groups to communities of thousands. Here's what I've done.">
-  <meta property="og:title" content="Stimmie — Minecraft Server Portfolio">
-  <meta property="og:description" content="10+ years of Minecraft server administration, plugin development, and community building.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft Server Hosting and Setup, Philippines | stimmie</title>
+  <meta name="description" content="I set up and host Minecraft servers for friend groups in the Philippines. Java and Bedrock, mods or plugins, online 24/7, from ₱750 a month through GCash.">
+  <link rel="canonical" href="https://minecraft.stimmie.dev/">
+  <meta property="og:title" content="I set up and host Minecraft servers">
+  <meta property="og:description" content="Java and Bedrock servers for friend groups in the Philippines, from ₱750 a month.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HearthCraft from above, with a Ferris wheel and a town full of player builds">
+  <meta property="og:url" content="https://minecraft.stimmie.dev/">
+  <meta property="og:image" content="https://minecraft.stimmie.dev/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8fbfb">
   <link rel="icon" type="image/png" href="assets/sponge.png">
+  <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Minecraft server hosting and setup", "serviceType": "Minecraft server hosting", "description": "I set up and host Minecraft servers for friend groups in the Philippines. Java and Bedrock, mods or plugins, online 24/7, from ₱750 a month through GCash.", "url": "https://minecraft.stimmie.dev/", "image": "https://minecraft.stimmie.dev/img/og.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "4 GB hosting", "description": "4 GB of memory and 10 GB of storage, good for 5 to 8 people", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 750, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "8 GB hosting", "description": "8 GB of memory and 20 GB of storage, for modpacks", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "Basic server setup", "description": "One-time setup of a basic server", "price": 500, "priceCurrency": "PHP"}, {"@type": "Offer", "name": "Full server setup", "description": "One-time setup with things like shops, land claims, ranks and leaderboards", "price": 1500, "priceCurrency": "PHP"}]}</script>
 </head>
 <body>
+  <header class="top">
+    <a href="/">stimmie</a>
+    <nav aria-label="Main">
+      <a href="#prices">Prices</a>
+      <a href="#servers">Past servers</a>
+    </nav>
+  </header>
 
-<!-- Navbar -->
-<nav class="navbar" id="navbar">
-  <a href="#" class="nav-brand">
-    <img src="assets/sponge.png" alt="Sponge" style="width: 24px; height: 24px; image-rendering: pixelated;">
-    stimmie.mc
-  </a>
-  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#servers">Servers</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- Hero -->
-<section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="hero-greeting">Hi, I'm Stimmie.</p>
-    <h1 class="hero-title">
-      I've been running<br>Minecraft <span class="gold">servers</span><br>for 10 years.
-    </h1>
-    <p class="hero-desc">
-      Survival SMPs, modded setups for friends, and university communities. I just like making places for people to play together.
-    </p>
-    <div class="hero-meta">
-      <div class="meta-item">
-        <span class="meta-value">10+</span>
-        <span class="meta-label">Years</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-value">40K+</span>
-        <span class="meta-label">Players</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-value">8+</span>
-        <span class="meta-label">Servers</span>
+  <main>
+    <div class="intro">
+      <h1>I set up and host Minecraft servers</h1>
+      <p>Tell me what your friends want to play and I'll get it running. It stays online 24/7, even when nobody's on!</p>
+      <div class="go">
+        <a class="button main" href="https://m.me/stimmieuwu">Message me</a>
+        <a class="button" href="#prices">See the prices</a>
       </div>
     </div>
-    <div class="hero-cta">
-      <a href="#servers" class="btn btn-primary">See my work</a>
-      <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
-  </div>
-</section>
 
-<!-- About -->
-<section id="about">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <p class="section-label">About</p>
-      <h2 class="section-title">A bit of background.</h2>
-    </div>
-    <div class="about-content">
-      <div class="about-text animate-on-scroll">
-        <p>
-          I started making servers when I was 13 just to play with friends, but it eventually became a serious hobby. Learned Linux, Java, and Docker along the way.
-        </p>
-        <p>
-          My biggest project was <a href="https://hearthcraft.stimmie.dev" target="_blank" rel="noopener" style="color: var(--warm-gold); text-decoration: none; font-weight: 500;">HearthCraft</a>, a server that ran for 7 years and had over 40,000 players join. I handled the infrastructure and custom plugins, and worked alongside an amazing staff team to manage the community.
-        </p>
-        <p>
-          I'm used to dealing with dedicated servers, tracking down lag spikes, securing the backend, and configuring plugins so they actually fit what the players want.
-        </p>
-      </div>
-      <div class="about-aside animate-on-scroll">
-        <h3>Software Engineering</h3>
-        <p>
-          I also do normal programming stuff like web apps and data science. Check out my <a href="https://github.com/smmariquit" target="_blank" rel="noopener" style="color: var(--soft-aqua); text-decoration: none;">GitHub</a>.
-        </p>
-        <div class="aside-divider"></div>
-        <h3>Docs</h3>
-        <p>
-          I helped write guides for <a href="https://docs.bloom.host" target="_blank" rel="noopener" style="color: var(--soft-aqua); text-decoration: none;">Bloom.host</a>.
-        </p>
-        <div class="aside-divider"></div>
-        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <a href="https://builtbybit.com/members/himitsu.141037/" target="_blank" rel="noopener" class="marketplace-link" style="margin-top: 0;">
-            → BuiltByBit profile (Himitsu)
-          </a>
-          <a href="https://www.planetminecraft.com/member/keizizze/" target="_blank" rel="noopener" class="marketplace-link" style="margin-top: 0;">
-            → PlanetMinecraft (keizizze)
-          </a>
-          <a href="https://www.spigotmc.org/members/swagmc123.385974/" target="_blank" rel="noopener" class="marketplace-link" style="margin-top: 0;">
-            → SpigotMC (swagmc123)
-          </a>
+    <figure class="big">
+      <img src="img/hearthcraft.webp" alt="HearthCraft from above, with a Ferris wheel, a big tent and a town full of player builds" width="1365" height="768" srcset="img/hearthcraft-800.webp 800w, img/hearthcraft.webp 1365w" sizes="(max-width: 40rem) 100vw, 74rem" fetchpriority="high">
+      <figcaption>This is HearthCraft. I ran it for 7 years and more than 40,000 players joined.</figcaption>
+    </figure>
+
+    <section id="prices">
+      <h2>Minecraft server hosting prices</h2>
+      <div class="split">
+        <table>
+          <thead><tr><td></td><th scope="col">₱750 a month</th><th scope="col">₱1,200 a month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Memory</th><td>4 GB</td><td>8 GB</td></tr>
+            <tr><th scope="row">Storage</th><td>10 GB</td><td>20 GB</td></tr>
+            <tr><th scope="row">Good for</th><td>5 to 8 people</td><td>Modpacks</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <p>Setup is paid once. ₱500 gets a basic server running, and ₱1,500 gets a full one with things like shops, land claims, ranks and leaderboards. If you already pay for a host, I can set it up there.</p>
+          <p>My servers are in Singapore, and I get around 35 ms from Laguna. You get the control panel and an address like yourgroup.stimmie.dev, and I keep a week of daily backups. You pay ahead every month through GCash.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Skills -->
-<section id="skills">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <p class="section-label">Skills</p>
-      <h2 class="section-title">What I work with.</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">🖥️</div>
-        <h3>Servers & Hosting</h3>
-        <p>Setting up Linux boxes from scratch. Mostly using Docker and Pterodactyl these days.</p>
+    <section>
+      <h2>You pick the mods and plugins</h2>
+      <p>Friends on phones can join if it's a plugin server. Modded servers only work on Java. I can also move your world over from Aternos or singleplayer.</p>
+      <p>Playing something else? <a href="https://games.stimmie.dev/">I host other games too</a>.</p>
+      <ul class="mods" aria-label="Some mods and plugins I install">
+        <li><img src="img/mod-cobblemon.webp" alt="" width="96" height="96" loading="lazy">Cobblemon</li>
+        <li><img src="img/mod-create.webp" alt="" width="96" height="96" loading="lazy">Create</li>
+        <li><img src="img/mod-simple-voice-chat.webp" alt="" width="96" height="96" loading="lazy">Simple Voice Chat</li>
+        <li><img src="img/mod-geyser.webp" alt="" width="96" height="96" loading="lazy">Geyser</li>
+        <li><img src="img/mod-bluemap.webp" alt="" width="96" height="96" loading="lazy">BlueMap</li>
+        <li><img src="img/mod-essentialsx.webp" alt="" width="96" height="96" loading="lazy">EssentialsX</li>
+        <li><img src="img/mod-griefprevention.webp" alt="" width="96" height="96" loading="lazy">GriefPrevention</li>
+        <li><img src="img/mod-luckperms.webp" alt="" width="96" height="96" loading="lazy">LuckPerms</li>
+        <li><img src="img/mod-discordsrv.webp" alt="" width="96" height="96" loading="lazy">DiscordSRV</li>
+        <li><img src="img/mod-farmers-delight.webp" alt="" width="96" height="96" loading="lazy">Farmer's Delight</li>
+        <li><img src="img/mod-terralith.webp" alt="" width="96" height="96" loading="lazy">Terralith</li>
+        <li><img src="img/mod-waystones.webp" alt="" width="96" height="96" loading="lazy">Waystones</li>
+      </ul>
+    </section>
 
+    <section id="servers">
+      <h2>Servers I've worked on</h2>
+      <div class="row">
+        <figure style="--r: 1.95">
+          <img src="img/what-if.webp" alt="A cherry grove at sunset with giant What-If Server letters and player pixel art" width="1200" height="615" loading="lazy">
+          <figcaption>I made What-If Server for my batch at UPLB, and 223 people played on it. Yes, that's a giant Kuromi.</figcaption>
+        </figure>
+        <figure style="--r: 1.07">
+          <img src="img/goodbye.webp" alt="The server map with Goodbye, it was fun and thanks for everything guys drawn on it" width="800" height="750" loading="lazy">
+          <figcaption>Somebody drew this on HearthCraft's map near the end.</figcaption>
+        </figure>
       </div>
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">⚡</div>
-        <h3>Fixing Lag</h3>
-        <p>Keeping the server at 20 TPS. Reading Spark profiles, tuning JVM flags, and limiting chunk hoppers.</p>
-
+      <div class="row">
+        <figure class="small" style="--r: 0.7625">
+          <img src="img/soupmc.webp" alt="The SoupMC sidebar, with homes, power, town, balance and rank" width="244" height="320" loading="lazy">
+          <figcaption>I made SoupMC's sidebar and menus.</figcaption>
+        </figure>
+        <figure style="--r: 1.778">
+          <img src="img/two-years.webp" alt="A floating sign with a cake on top that says 2 Years HearthCraft" width="800" height="450" loading="lazy">
+          <figcaption>HearthCraft turned 2 in October 2020.</figcaption>
+        </figure>
+        <figure style="--r: 2.302">
+          <img src="img/crib.webp" alt="The Crib's spawn, a waterfall on a cliff with rows of player armor stands below it" width="900" height="391" loading="lazy">
+          <figcaption><a href="https://crib.stimmie.dev">The Crib</a> is my own server and it's open. Join mc.stimmie.dev on Java or Bedrock and look around.</figcaption>
+        </figure>
       </div>
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">🔌</div>
-        <h3>Plugins & Configs</h3>
-        <p>Writing custom Java plugins when needed, and spending hours in YAML files getting setups right.</p>
+    </section>
 
-      </div>
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">🛡️</div>
-        <h3>Security</h3>
-        <p>Basic firewall rules, configuring LuckPerms properly, and dealing with anti-cheats.</p>
+    <section>
+      <h2>Did I work on your server?</h2>
+      <p>Tell people how it went! I'll put it on this page.</p>
+      <div class="go"><a class="button" href="/review">Leave a review</a></div>
+    </section>
+  </main>
 
-      </div>
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">🌐</div>
-        <h3>Proxies & DNS</h3>
-        <p>Linking servers with Velocity or BungeeCord. Pointing domains and setting up SRV records.</p>
-
-      </div>
-      <div class="skill-card animate-on-scroll">
-        <div class="skill-icon">👥</div>
-        <h3>Community</h3>
-        <p>Handling the human side. Staff management, Discord bots, and dealing with player reports.</p>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Servers Timeline -->
-<section id="servers">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <p class="section-label">Servers</p>
-      <h2 class="section-title">Servers I've managed.</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">2015 – 2016</span>
-          <h3>AllMightyPVP</h3>
-          <span class="timeline-role">Server Owner · OP Factions</span>
-          <p>My first server. Figured out how to configure plugins and balance an economy here.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot" style="border-color: var(--warm-gold);"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">2018 – ~2025 · ~7 years</span>
-          <h3><a href="https://hearthcraft.stimmie.dev" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">HearthCraft</a></h3>
-          <span class="timeline-role">Founder & Lead Admin · Survival SMP</span>
-          <p>My biggest project. A no-reset SMP with 40k+ unique joins. I ran the bare-metal servers, wrote custom plugins, and managed the staff team.</p>
-          <span class="timeline-badge badge-flagship">Flagship</span>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">Oct 2021 – Jan 2022</span>
-          <h3>OrbitNode</h3>
-          <span class="timeline-role">Support Staff</span>
-          <p>The host doesn't exist anymore, but I spent a few months here resolving technical tickets for clients.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot aqua"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">Consulting</span>
-          <h3>SoupMC</h3>
-          <span class="timeline-role">Technical Consultant</span>
-          <p>Helped them optimize their setup and gave advice on what plugins to use.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot purple"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">Past</span>
-          <h3>Bloom.host Docs</h3>
-          <span class="timeline-role">Contributor</span>
-          <p>I wrote and updated guides for <a href="https://docs.bloom.host" target="_blank" rel="noopener" style="color: var(--soft-aqua)">docs.bloom.host</a> to help other server owners.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot green"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">University</span>
-          <h3>DLSU ID 123 Server</h3>
-          <span class="timeline-role">Server Admin</span>
-          <p>Just a chill server I set up for De La Salle University students to play together.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot" style="border-color: var(--warm-gold);"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">University</span>
-          <h3>UPLB Batch 2024 Server</h3>
-          <span class="timeline-role">Lead Administrator</span>
-          <p>Set up the official Minecraft server for UPLB Batch 2024. Handled all the tech stuff.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot" style="border-color: var(--warm-gold);"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">University</span>
-          <h3>UPLB Batch 2026 Server</h3>
-          <span class="timeline-role">Lead Administrator</span>
-          <p>Did the same thing for the next batch. Hosted it, managed plugins, kept it running.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item animate-on-scroll">
-        <div class="timeline-dot green"></div>
-        <div class="timeline-card">
-          <span class="timeline-date">Various</span>
-          <h3>Custom Setups</h3>
-          <span class="timeline-role">Server Builder</span>
-          <p>I've also made a bunch of smaller servers for friends—Pixelmon, modpacks, you name it.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="cta-section">
-  <div class="container">
-    <div class="animate-on-scroll">
-      <h2>Get in touch.</h2>
-      <p>
-        New server, optimization, or just a question — happy to chat.
-      </p>
-      <div class="cta-links">
-        <a href="https://stimmie.dev" target="_blank" rel="noopener" class="btn btn-primary">stimmie.dev</a>
-        <a href="https://github.com/smmariquit" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-        <a href="https://builtbybit.com/members/himitsu.141037/" target="_blank" rel="noopener" class="btn btn-ghost">BuiltByBit</a>
-        <a href="https://www.planetminecraft.com/member/keizizze/" target="_blank" rel="noopener" class="btn btn-ghost">PlanetMinecraft</a>
-        <a href="https://www.spigotmc.org/members/swagmc123.385974/" target="_blank" rel="noopener" class="btn btn-ghost">SpigotMC</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <p>© 2026 <a href="https://stimmie.dev" target="_blank" rel="noopener">Stimmie</a></p>
-  <p class="disclaimer">Not affiliated with Mojang Studios. Minecraft is a trademark of Mojang Studios.</p>
-  <p style="margin-top: 0.5rem; font-size: 0.65rem; opacity: 0.45;">
-    <a href="privacy.html" style="color: inherit; text-decoration: none;">Privacy</a>
-    ·
-    <a href="terms.html" style="color: inherit; text-decoration: none;">Terms</a>
-  </p>
-</footer>
-
-<script src="script.js"></script>
+  <footer>
+    <h2>What do you want to play?</h2>
+    <p>Send me your idea and how many people are joining.</p>
+    <div class="go"><a class="button" href="https://m.me/stimmieuwu">Message me</a></div>
+    <ul>
+      <li><a href="https://stimmie.dev">stimmie.dev</a></li>
+      <li><a href="https://github.com/smmariquit">GitHub</a></li>
+      <li><a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a></li>
+      <li><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a></li>
+      <li><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+    </ul>
+    <small>Not affiliated with Mojang or Microsoft.</small>
+  </footer>
 </body>
 </html>

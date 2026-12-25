@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave stimmie a review</title>
+  <meta name="description" content="Did I set up your Minecraft server? Tell me how it went.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="How did your server turn out?">
+  <meta property="og:description" content="Did I set up your Minecraft server? Tell me how it went.">
+  <meta property="og:image" content="https://minecraft.stimmie.dev/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8fbfb">
+  <link rel="icon" type="image/png" href="assets/sponge.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://minecraft.stimmie.dev/review">
+</head>
+<body>
+  <header class="top"><a href="/">stimmie</a></header>
+  <main>
+    <div class="review" id="write">
+      <header>
+        <h1 class="plain">How did your server turn out?</h1>
+        <p>I read every one before it goes on the site. Two sentences is plenty!</p>
+      </header>
+      <form novalidate>
+        <label>Your name or IGN
+          <input name="name" required maxlength="40" autocomplete="nickname">
+        </label>
+        <label>Server name <small>You can leave this blank.</small>
+          <input name="server" maxlength="60" autocomplete="off">
+        </label>
+        <label>Your review <small>What did I do for you, and how did it go?</small>
+          <textarea name="text" required minlength="10" maxlength="600"></textarea>
+        </label>
+        <label class="check"><input type="checkbox" name="ok" required><span>You can post this with my name on your site and social media.</span></label>
+        <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="problem" role="alert"></p>
+        <button class="button main">Send it</button>
+      </form>
+      <div class="preview" aria-hidden="true">
+        <p>This is how it'll look.</p>
+        <blockquote><p id="p-text"></p><footer id="p-name"></footer></blockquote>
+      </div>
+    </div>
+    <div class="review" id="done" hidden>
+      <header tabindex="-1">
+        <h1 class="plain">I got it, thank you!!</h1>
+        <p>If you want it changed or taken down later, <a href="https://m.me/stimmieuwu">message me</a>.</p>
+      </header>
+    </div>
+    <noscript><p style="padding: var(--gutter)">This form needs JavaScript. You can send your review to <a href="https://m.me/stimmieuwu">my Messenger</a> too.</p></noscript>
+  </main>
+  <script src="review.js"></script>
+</body>
+</html>

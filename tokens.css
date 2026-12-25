@@ -1,0 +1,31 @@
+@font-face { font-family: "Jersey 25"; src: url("fonts/jersey-25-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+20B1; }
+:root {
+  --color-bg: oklch(98.5% 0.006 200);
+  --color-ink: oklch(23% 0.03 200);
+  --color-ink-2: oklch(40% 0.03 200);
+  --color-line: oklch(60% 0.03 200);
+  --color-hair: oklch(86% 0.015 200);
+  --color-mango: oklch(81% 0.145 72);
+  --color-mango-light: oklch(86% 0.125 78);
+  --color-link: oklch(44% 0.085 190);
+  --color-wrong: oklch(50% 0.17 28);
+  --font-display: "Jersey 25", ui-monospace, monospace;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.3rem;
+  --text-xl: clamp(2.1rem, 1.8rem + 1.4vw, 3rem);
+  --text-hero: clamp(2.9rem, 2rem + 4vw, 5rem);
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-2xl: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --gutter: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 74rem) / 2));
+  --radius: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 120ms;
+}
