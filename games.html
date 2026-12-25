@@ -19,8 +19,8 @@
   <meta name="theme-color" content="#1c0f0d">
   <link rel="icon" type="image/png" href="assets/sponge.png">
   <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=f7cb6e6">
-  <link rel="stylesheet" href="styles.css?v=f7cb6e6">
+  <link rel="stylesheet" href="tokens.css?v=proof1">
+  <link rel="stylesheet" href="styles.css?v=proof1">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Game server hosting", "serviceType": "Game server hosting", "description": "I host Minecraft, Terraria, Valheim, Factorio, Hytale and 10 more games for friend groups in the Philippines. From ₱750 a month through GCash.", "url": "https://games.stimmie.dev/", "image": "https://games.stimmie.dev/img/og.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "4 GB hosting", "description": "4 GB of memory and 10 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 750, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "8 GB hosting", "description": "8 GB of memory and 20 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "Server setup", "description": "One-time setup", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "PHP"}}]}</script>
 </head>
 <body class="games">
@@ -76,19 +76,47 @@
           <li class="tk own"><div class="stub"><b>Setup</b>paid once</div><div class="what"><b>From ₱500</b><span>I tell you the price before I start</span></div></li>
         </ul>
         <div>
-          <p>You can go up to 8 GB for ₱1,200. You'll want that for modpacks or a bigger group. If a game says “Ask me”, it needs a bigger machine and I'll price it for you.</p>
-          <p>Setup starts at ₱500, paid once. A server with a lot of mods costs more, and I'll tell you how much before I start.</p>
-          <p>My servers are in Singapore, and I get around 35 ms from Laguna. You get the control panel and a week of daily backups. You pay ahead every month through GCash.</p>
+          <p>Modpacks and bigger groups want the 8 GB one. If a game says “Ask me”, message me and I'll price a bigger machine.</p>
+          <p>I play from Laguna and get around 35 ms. If your world gets wrecked, I can bring back any day from the last week. You pay at the start of each month.</p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="servers">
       <h2>I ran a Minecraft server for 7 years</h2>
-      <figure>
+      <figure class="proof">
         <img src="img/hearthcraft.webp" alt="HearthCraft from above, with a Ferris wheel, a big tent and a town full of player builds" width="1365" height="768" srcset="img/hearthcraft-800.webp 800w, img/hearthcraft.webp 1365w" sizes="(max-width: 74rem) 100vw, 74rem" loading="lazy">
-        <figcaption>It was called HearthCraft, and more than 40,000 players joined.</figcaption>
+        <ul class="stamps">
+          <li><b>40,000+</b>players joined</li>
+          <li><b>1,196</b>orders in its store</li>
+        </ul>
+        <figcaption>This is HearthCraft. I opened it in October 2018.</figcaption>
       </figure>
+      <div class="go">
+        <a class="button" href="https://old.hearthcraft.net">See the old site</a>
+        <a class="button" href="https://store.hearthcraft.net">See the old store</a>
+      </div>
+      <div class="row">
+        <figure style="--r: 2.302">
+          <img src="img/crib.webp" alt="The Crib's spawn, a waterfall on a cliff with rows of player armor stands below it" width="900" height="391" loading="lazy">
+          <figcaption><a href="https://crib.stimmie.dev">The Crib</a> is the server I run now. Join mc.stimmie.dev on Java or Bedrock and look around!</figcaption>
+        </figure>
+        <figure class="small" style="--r: 0.7625">
+          <img src="img/soupmc.webp" alt="The SoupMC sidebar, with homes, power, town, balance and rank" width="244" height="320" loading="lazy">
+          <figcaption>I made SoupMC's sidebar and menus.</figcaption>
+        </figure>
+      </div>
+      <div class="row">
+        <figure style="--r: 1.95">
+          <img src="img/what-if.webp" alt="A cherry grove at sunset with giant What-If Server letters and player pixel art" width="1200" height="615" loading="lazy">
+          <figcaption>I made What-If Server for my batch at UPLB, and 223 people played on it.</figcaption>
+        </figure>
+        <figure style="--r: 1.07">
+          <img src="img/goodbye.webp" alt="The server map with Goodbye, it was fun and thanks for everything guys drawn on it" width="800" height="750" loading="lazy">
+          <figcaption>Somebody drew this on HearthCraft's map near the end.</figcaption>
+        </figure>
+      </div>
+      <p class="more">On Christmas Day 2026 I set up a survival server for a client on their own host. It has 20 plugins, and their friends on phones can join too.</p>
     </section>
   </main>
 

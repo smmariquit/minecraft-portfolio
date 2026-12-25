@@ -124,6 +124,17 @@ section figure img, .big img { width: 100%; border: 6px solid var(--color-paper)
 .row figure:nth-child(odd) img { rotate: -1deg; }
 .row figure:nth-child(even) img { rotate: 0.8deg; }
 
+/* Proof */
+.proof { position: relative; margin-top: var(--space-lg); }
+.proof img { rotate: -0.5deg; }
+.stamps { position: absolute; z-index: 1; top: var(--space-lg); right: calc(-1 * var(--space-sm)); display: grid; justify-items: end; gap: var(--space-md); padding: 0; list-style: none; }
+.stamps li { padding: 0.45rem 1rem 0.6rem; border-radius: var(--radius); background: var(--color-accent); color: var(--color-on-paper); font: 700 var(--text-sm)/1.15 var(--font-body); box-shadow: 0 6px 0 var(--color-accent-deep), 0 11px 0 var(--color-drop); rotate: 2.5deg; }
+.stamps b { display: block; font: 400 3.6rem/0.9 var(--font-display); }
+.stamps li + li { background: var(--color-second); box-shadow: 0 6px 0 var(--color-second-deep), 0 11px 0 var(--color-drop); rotate: -2deg; }
+.stamps li + li b { font-size: 2.5rem; }
+.proof + .go { margin-top: var(--space-md); }
+.more { margin-top: var(--space-xl); }
+
 .mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); padding: 0; list-style: none; }
 .mods li { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; padding: var(--space-xs); border: 3px solid var(--color-hair); border-radius: 12px; background: var(--color-bg-2); font-weight: 700; line-height: 1.2; }
 .mods img { width: 2.75rem; height: 2.75rem; border-radius: 8px; flex: none; }
@@ -196,6 +207,9 @@ blockquote footer { margin-top: var(--space-sm); padding: 0; border: 0; backgrou
   .top nav { gap: var(--space-xs); }
   .top nav a { padding-inline: 0.6rem; font-size: 1.2rem; }
   .row { flex-direction: column; gap: var(--space-xl); }
+  .stamps { position: relative; top: 0; right: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-sm); margin: calc(-1 * var(--space-md)) 0 var(--space-md) var(--space-sm); }
+  .stamps b { font-size: 2.4rem; }
+  .stamps li + li b { font-size: 1.9rem; }
   .row figure { flex: none; width: 100%; }
   .row .small { width: 15rem; }
   .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
