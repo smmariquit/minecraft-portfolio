@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://minecraft.stimmie.dev/">
   <meta property="og:image" content="https://minecraft.stimmie.dev/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f8fbfb">
+  <meta name="theme-color" content="#1c0f0d">
   <link rel="icon" type="image/png" href="assets/sponge.png">
   <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
@@ -29,35 +29,36 @@
     <nav aria-label="Main">
       <a href="#prices">Prices</a>
       <a href="#servers">Past servers</a>
+      <a class="main" href="https://m.me/stimmieuwu">Message me</a>
     </nav>
   </header>
 
   <main>
-    <div class="intro">
-      <h1>I set up and host Minecraft servers</h1>
-      <p>Tell me what your friends want to play and I'll get it running. It stays online 24/7, even when nobody's on!</p>
-      <div class="go">
-        <a class="button main" href="https://m.me/stimmieuwu">Message me</a>
-        <a class="button" href="#prices">See the prices</a>
+    <div class="hero">
+      <img class="hero-bg soft" src="img/hearthcraft-800.webp" alt="" width="800" height="450">
+      <div class="intro">
+        <h1>I set up and host Minecraft servers</h1>
+        <p>Tell me what your friends want to play and I'll get it running. It stays online 24/7, even when nobody's on!</p>
+        <ul class="chips"><li>Singapore</li><li>Online 24/7</li><li>Pay by GCash</li></ul>
+        <div class="go">
+          <a class="button main" href="https://m.me/stimmieuwu">Message me</a>
+          <a class="button" href="#prices">See the prices</a>
+        </div>
       </div>
+      <figure class="cover">
+        <img src="img/hearthcraft.webp" alt="HearthCraft from above, with a Ferris wheel, a big tent and a town full of player builds" width="1365" height="768" srcset="img/hearthcraft-800.webp 800w, img/hearthcraft.webp 1365w" sizes="(max-width: 40rem) 100vw, 74rem" fetchpriority="high">
+        <figcaption>This is HearthCraft. I ran it for 7 years and more than 40,000 players joined.</figcaption>
+      </figure>
     </div>
 
-    <figure class="big">
-      <img src="img/hearthcraft.webp" alt="HearthCraft from above, with a Ferris wheel, a big tent and a town full of player builds" width="1365" height="768" srcset="img/hearthcraft-800.webp 800w, img/hearthcraft.webp 1365w" sizes="(max-width: 40rem) 100vw, 74rem" fetchpriority="high">
-      <figcaption>This is HearthCraft. I ran it for 7 years and more than 40,000 players joined.</figcaption>
-    </figure>
-
-    <section id="prices">
+    <section id="prices" class="band">
       <h2>Minecraft server hosting prices</h2>
       <div class="split">
-        <table>
-          <thead><tr><td></td><th scope="col">₱750 a month</th><th scope="col">₱1,200 a month</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Memory</th><td>4 GB</td><td>8 GB</td></tr>
-            <tr><th scope="row">Storage</th><td>10 GB</td><td>20 GB</td></tr>
-            <tr><th scope="row">Good for</th><td>5 to 8 people</td><td>Modpacks</td></tr>
-          </tbody>
-        </table>
+        <ul class="tickets">
+        <li class="tk"><div class="stub"><b>4 GB</b>memory</div><div class="what"><b>₱750 <small>a month</small></b><span>10 GB storage, good for 5 to 8 people<span class="heads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="maybe"></i><i class="maybe"></i><i class="maybe"></i></span></span></div></li>
+        <li class="tk"><div class="stub"><b>8 GB</b>memory</div><div class="what"><b>₱1,200 <small>a month</small></b><span>20 GB storage, good for modpacks</span></div></li>
+        <li class="tk own"><div class="stub"><b>Setup</b>paid once</div><div class="what"><b>₱500 or ₱1,500</b><span>A basic server, or a full one with shops and ranks</span></div></li>
+        </ul>
         <div>
           <p>Setup is paid once. ₱500 gets a basic server running, and ₱1,500 gets a full one with things like shops, land claims, ranks and leaderboards. If you already pay for a host, I can set it up there.</p>
           <p>My servers are in Singapore, and I get around 35 ms from Laguna. You get the control panel and an address like yourgroup.stimmie.dev, and I keep a week of daily backups. You pay ahead every month through GCash.</p>
@@ -113,7 +114,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="note">
       <h2>Did I work on your server?</h2>
       <p>Tell people how it went! I'll put it on this page.</p>
       <div class="go"><a class="button" href="/review">Leave a review</a></div>
@@ -123,8 +124,25 @@
   <footer>
     <h2>What do you want to play?</h2>
     <p>Send me your idea and how many people are joining.</p>
-    <div class="go"><a class="button" href="https://m.me/stimmieuwu">Message me</a></div>
-    <ul>
+    <div class="go"><a class="button main" href="https://m.me/stimmieuwu">Message me</a></div>
+    <ul class="tiles" aria-label="Games I host">
+      <li><a href="https://minecraft.stimmie.dev/" aria-current="page"><img src="img/games/minecraft-tile.webp" alt="Minecraft server hosting" width="320" height="150" loading="lazy">Minecraft</a></li>
+      <li><a href="https://terraria.stimmie.dev/"><img src="img/games/terraria-tile.webp" alt="Terraria server hosting" width="320" height="150" loading="lazy">Terraria</a></li>
+      <li><a href="https://valheim.stimmie.dev/"><img src="img/games/valheim-tile.webp" alt="Valheim server hosting" width="320" height="150" loading="lazy">Valheim</a></li>
+      <li><a href="https://zomboid.stimmie.dev/"><img src="img/games/zomboid-tile.webp" alt="Project Zomboid server hosting" width="320" height="150" loading="lazy">Zomboid</a></li>
+      <li><a href="https://rust.stimmie.dev/"><img src="img/games/rust-tile.webp" alt="Rust server hosting" width="320" height="150" loading="lazy">Rust</a></li>
+      <li><a href="https://palworld.stimmie.dev/"><img src="img/games/palworld-tile.webp" alt="Palworld server hosting" width="320" height="150" loading="lazy">Palworld</a></li>
+      <li><a href="https://factorio.stimmie.dev/"><img src="img/games/factorio-tile.webp" alt="Factorio server hosting" width="320" height="150" loading="lazy">Factorio</a></li>
+      <li><a href="https://satisfactory.stimmie.dev/"><img src="img/games/satisfactory-tile.webp" alt="Satisfactory server hosting" width="320" height="150" loading="lazy">Satisfactory</a></li>
+      <li><a href="https://dontstarve.stimmie.dev/"><img src="img/games/dontstarve-tile.webp" alt="Don't Starve Together server hosting" width="320" height="150" loading="lazy">Don't Starve</a></li>
+      <li><a href="https://corekeeper.stimmie.dev/"><img src="img/games/corekeeper-tile.webp" alt="Core Keeper server hosting" width="320" height="150" loading="lazy">Core Keeper</a></li>
+      <li><a href="https://unturned.stimmie.dev/"><img src="img/games/unturned-tile.webp" alt="Unturned server hosting" width="320" height="150" loading="lazy">Unturned</a></li>
+      <li><a href="https://gmod.stimmie.dev/"><img src="img/games/gmod-tile.webp" alt="Garry's Mod server hosting" width="320" height="150" loading="lazy">Garry's Mod</a></li>
+      <li><a href="https://l4d2.stimmie.dev/"><img src="img/games/l4d2-tile.webp" alt="Left 4 Dead 2 server hosting" width="320" height="150" loading="lazy">Left 4 Dead 2</a></li>
+      <li><a href="https://vintagestory.stimmie.dev/"><img src="img/games/vintagestory-tile.webp" alt="Vintage Story server hosting" width="320" height="150" loading="lazy">Vintage Story</a></li>
+      <li><a href="https://hytale.stimmie.dev/"><img src="img/games/hytale-tile.webp" alt="Hytale server hosting" width="320" height="150" loading="lazy">Hytale</a></li>
+    </ul>
+    <ul class="links">
       <li><a href="https://stimmie.dev">stimmie.dev</a></li>
       <li><a href="https://github.com/smmariquit">GitHub</a></li>
       <li><a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a></li>

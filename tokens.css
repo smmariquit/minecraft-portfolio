@@ -2,22 +2,28 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+20B1; }
 :root {
-  --color-bg: oklch(98.5% 0.006 200);
-  --color-ink: oklch(23% 0.03 200);
-  --color-ink-2: oklch(40% 0.03 200);
-  --color-line: oklch(60% 0.03 200);
-  --color-hair: oklch(86% 0.015 200);
-  --color-accent: oklch(81% 0.145 72);
-  --color-accent-light: oklch(86% 0.125 78);
-  --color-link: oklch(44% 0.085 190);
-  --color-wrong: oklch(50% 0.17 28);
-  --font-display: "Jersey 25", ui-monospace, monospace;
+  --hue: 72;
+  --color-bg: oklch(17% 0.025 30);
+  --color-bg-2: oklch(22% 0.032 30);
+  --color-ink: oklch(97% 0.03 85);
+  --color-ink-2: oklch(84% 0.035 75);
+  --color-line: oklch(48% 0.04 40);
+  --color-hair: oklch(32% 0.035 30);
+  --color-paper: oklch(97% 0.03 85);
+  --color-paper-deep: oklch(70% 0.055 75);
+  --color-on-paper: oklch(17% 0.025 30);
+  --color-on-paper-2: oklch(40% 0.06 50);
+  --color-veil: oklch(14% 0.025 30 / 0.9);
+  --color-veil-thin: oklch(14% 0.025 30 / 0.5);
+  --color-drop: oklch(8% 0.02 30 / 0.55);
+  --color-wrong: oklch(76% 0.16 28);
+  --font-display: "Jersey 25", "Bricolage Grotesque", ui-monospace, monospace;
   --font-body: "Bricolage Grotesque", system-ui, sans-serif;
   --text-sm: 1rem;
   --text-md: 1.125rem;
   --text-lg: 1.3rem;
-  --text-xl: clamp(2.1rem, 1.8rem + 1.4vw, 3rem);
-  --text-hero: clamp(2.9rem, 2rem + 4vw, 5rem);
+  --text-xl: clamp(2.3rem, 1.9rem + 1.8vw, 3.4rem);
+  --text-hero: clamp(3rem, 2rem + 4.4vw, 5.5rem);
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
@@ -29,18 +35,34 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 120ms;
 }
-.games { --color-bg: oklch(98.5% 0.01 185); --color-accent: oklch(82% 0.1 185); --color-accent-light: oklch(87% 0.085 185); }
-.terraria { --color-bg: oklch(98.5% 0.014 145); --color-accent: oklch(80% 0.15 145); --color-accent-light: oklch(86% 0.125 145); --color-link: oklch(43% 0.1 148); --radius: 2px; }
-.valheim { --color-bg: oklch(98.3% 0.01 240); --color-accent: oklch(80% 0.09 238); --color-accent-light: oklch(86% 0.07 238); --color-link: oklch(43% 0.1 248); --radius: 12px; }
-.zomboid { --color-bg: oklch(98.3% 0.014 108); --color-accent: oklch(81% 0.115 106); --color-accent-light: oklch(87% 0.1 106); --color-link: oklch(43% 0.08 112); --radius: 3px; }
-.rust { --color-bg: oklch(98.3% 0.01 45); --color-accent: oklch(72% 0.14 43); --color-accent-light: oklch(78% 0.115 45); --color-link: oklch(46% 0.12 38); --radius: 0; }
-.palworld { --color-bg: oklch(98.3% 0.011 215); --color-accent: oklch(82% 0.09 215); --color-accent-light: oklch(88% 0.072 215); --color-link: oklch(43% 0.1 215); --radius: 14px; }
-.factorio { --color-bg: oklch(98.3% 0.011 90); --color-accent: oklch(84% 0.14 90); --color-accent-light: oklch(90% 0.112 90); --color-link: oklch(43% 0.1 90); --radius: 2px; }
-.satisfactory { --color-bg: oklch(98.3% 0.011 56); --color-accent: oklch(78% 0.14 56); --color-accent-light: oklch(84% 0.112 56); --color-link: oklch(43% 0.1 56); --radius: 4px; }
-.dontstarve { --color-bg: oklch(98.3% 0.011 348); --color-accent: oklch(80% 0.09 348); --color-accent-light: oklch(86% 0.072 348); --color-link: oklch(43% 0.1 348); --radius: 0; }
-.corekeeper { --color-bg: oklch(98.3% 0.011 308); --color-accent: oklch(80% 0.11 308); --color-accent-light: oklch(86% 0.088 308); --color-link: oklch(43% 0.1 308); --radius: 8px; }
-.unturned { --color-bg: oklch(98.3% 0.011 126); --color-accent: oklch(83% 0.14 126); --color-accent-light: oklch(89% 0.112 126); --color-link: oklch(43% 0.1 126); --radius: 5px; }
-.gmod { --color-bg: oklch(98.3% 0.011 256); --color-accent: oklch(79% 0.1 256); --color-accent-light: oklch(85% 0.08 256); --color-link: oklch(43% 0.1 256); --radius: 3px; }
-.l4d2 { --color-bg: oklch(98.3% 0.011 162); --color-accent: oklch(79% 0.12 162); --color-accent-light: oklch(85% 0.096 162); --color-link: oklch(43% 0.1 162); --radius: 0; }
-.vintagestory { --color-bg: oklch(98.3% 0.011 20); --color-accent: oklch(76% 0.1 20); --color-accent-light: oklch(82% 0.08 20); --color-link: oklch(43% 0.1 20); --radius: 6px; }
-.hytale { --color-bg: oklch(98.3% 0.011 282); --color-accent: oklch(80% 0.1 282); --color-accent-light: oklch(86% 0.08 282); --color-link: oklch(43% 0.1 282); --radius: 10px; }
+/* These sit on body, since a page's class sets --hue there. */
+body {
+  --color-accent: oklch(82% 0.145 var(--hue));
+  --color-accent-light: oklch(90% 0.1 var(--hue));
+  --color-accent-deep: oklch(58% 0.13 var(--hue));
+  --color-shade-1: oklch(70% 0.15 var(--hue));
+  --color-shade-2: oklch(57% 0.14 var(--hue));
+  --color-shade-3: oklch(44% 0.12 var(--hue));
+  --color-shade-4: oklch(31% 0.09 var(--hue));
+  --color-link: var(--color-accent-light);
+  /* At hue 72 these two are the pub's teal and coral. */
+  --color-second: oklch(75% 0.12 calc(var(--hue) + 113));
+  --color-second-deep: oklch(54% 0.1 calc(var(--hue) + 113));
+  --color-third: oklch(71% 0.185 calc(var(--hue) - 44));
+  --color-third-deep: oklch(50% 0.17 calc(var(--hue) - 44));
+}
+.games { --hue: 185; }
+.terraria { --hue: 145; --radius: 2px; }
+.valheim { --hue: 238; --radius: 12px; }
+.zomboid { --hue: 106; --radius: 3px; }
+.rust { --hue: 43; --radius: 0px; }
+.palworld { --hue: 215; --radius: 14px; }
+.factorio { --hue: 90; --radius: 2px; }
+.satisfactory { --hue: 56; --radius: 4px; }
+.dontstarve { --hue: 348; --radius: 0px; }
+.corekeeper { --hue: 308; --radius: 8px; }
+.unturned { --hue: 126; --radius: 5px; }
+.gmod { --hue: 256; --radius: 3px; }
+.l4d2 { --hue: 162; --radius: 0px; }
+.vintagestory { --hue: 20; --radius: 6px; }
+.hytale { --hue: 282; --radius: 10px; }
