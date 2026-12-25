@@ -101,6 +101,7 @@ blockquote footer { margin-top: var(--space-sm); padding: 0; background: none; f
 }
 @media (max-width: 40rem) {
   thead th { font-size: var(--text-md); white-space: normal; }
+  th, td { padding-right: var(--space-xs); }
   .big { padding-inline: 0; }
   .big figcaption { padding-inline: var(--gutter); }
   .row { flex-direction: column; gap: var(--space-lg); }

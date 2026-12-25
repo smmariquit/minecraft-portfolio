@@ -34,3 +34,13 @@
 .valheim { --color-bg: oklch(98.3% 0.01 240); --color-accent: oklch(80% 0.09 238); --color-accent-light: oklch(86% 0.07 238); --color-link: oklch(43% 0.1 248); --radius: 12px; }
 .zomboid { --color-bg: oklch(98.3% 0.014 108); --color-accent: oklch(81% 0.115 106); --color-accent-light: oklch(87% 0.1 106); --color-link: oklch(43% 0.08 112); --radius: 3px; }
 .rust { --color-bg: oklch(98.3% 0.01 45); --color-accent: oklch(72% 0.14 43); --color-accent-light: oklch(78% 0.115 45); --color-link: oklch(46% 0.12 38); --radius: 0; }
+.palworld { --color-bg: oklch(98.3% 0.011 215); --color-accent: oklch(82% 0.09 215); --color-accent-light: oklch(88% 0.072 215); --color-link: oklch(43% 0.1 215); --radius: 14px; }
+.factorio { --color-bg: oklch(98.3% 0.011 90); --color-accent: oklch(84% 0.14 90); --color-accent-light: oklch(90% 0.112 90); --color-link: oklch(43% 0.1 90); --radius: 2px; }
+.satisfactory { --color-bg: oklch(98.3% 0.011 56); --color-accent: oklch(78% 0.14 56); --color-accent-light: oklch(84% 0.112 56); --color-link: oklch(43% 0.1 56); --radius: 4px; }
+.dontstarve { --color-bg: oklch(98.3% 0.011 348); --color-accent: oklch(80% 0.09 348); --color-accent-light: oklch(86% 0.072 348); --color-link: oklch(43% 0.1 348); --radius: 0; }
+.corekeeper { --color-bg: oklch(98.3% 0.011 308); --color-accent: oklch(80% 0.11 308); --color-accent-light: oklch(86% 0.088 308); --color-link: oklch(43% 0.1 308); --radius: 8px; }
+.unturned { --color-bg: oklch(98.3% 0.011 126); --color-accent: oklch(83% 0.14 126); --color-accent-light: oklch(89% 0.112 126); --color-link: oklch(43% 0.1 126); --radius: 5px; }
+.gmod { --color-bg: oklch(98.3% 0.011 256); --color-accent: oklch(79% 0.1 256); --color-accent-light: oklch(85% 0.08 256); --color-link: oklch(43% 0.1 256); --radius: 3px; }
+.l4d2 { --color-bg: oklch(98.3% 0.011 162); --color-accent: oklch(79% 0.12 162); --color-accent-light: oklch(85% 0.096 162); --color-link: oklch(43% 0.1 162); --radius: 0; }
+.vintagestory { --color-bg: oklch(98.3% 0.011 20); --color-accent: oklch(76% 0.1 20); --color-accent-light: oklch(82% 0.08 20); --color-link: oklch(43% 0.1 20); --radius: 6px; }
+.hytale { --color-bg: oklch(98.3% 0.011 282); --color-accent: oklch(80% 0.1 282); --color-accent-light: oklch(86% 0.08 282); --color-link: oklch(43% 0.1 282); --radius: 10px; }

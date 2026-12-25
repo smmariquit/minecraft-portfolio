@@ -1,4 +1,5 @@
-const GAMES = ["games", "terraria", "valheim", "zomboid", "rust"];
+const GAMES = ["games", "terraria", "valheim", "zomboid", "rust",
+  "palworld", "factorio", "satisfactory", "dontstarve", "corekeeper", "unturned", "gmod", "l4d2", "vintagestory", "hytale"];
 
 export function onRequest({ request, env, next }) {
   const url = new URL(request.url);
