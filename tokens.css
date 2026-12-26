@@ -3,18 +3,22 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+20B1; }
 :root {
   --hue: 72;
-  --color-bg: oklch(17% 0.025 30);
-  --color-bg-2: oklch(22% 0.032 30);
-  --color-ink: oklch(97% 0.03 85);
-  --color-ink-2: oklch(84% 0.035 75);
+  --ember: #a0440c;
+  --copper: #66371e;
+  --charcoal: #281e1a;
+  --gold: #ffb547;
+  --color-bg: oklch(17% 0.025 38);
+  --color-bg-2: oklch(22% 0.032 38);
+  --color-ink: oklch(97% 0.013 85);
+  --color-ink-2: oklch(84% 0.025 70);
   --color-line: oklch(48% 0.04 40);
-  --color-hair: oklch(32% 0.035 30);
-  --color-paper: oklch(97% 0.03 85);
+  --color-hair: oklch(32% 0.035 38);
+  --color-paper: oklch(97% 0.013 85);
   --color-paper-deep: oklch(70% 0.055 75);
-  --color-on-paper: oklch(17% 0.025 30);
+  --color-on-paper: oklch(17% 0.025 38);
   --color-on-paper-2: oklch(40% 0.06 50);
-  --color-veil: oklch(14% 0.025 30 / 0.9);
-  --color-veil-thin: oklch(14% 0.025 30 / 0.5);
+  --color-veil: oklch(14% 0.025 38 / 0.9);
+  --color-veil-thin: oklch(14% 0.025 38 / 0.5);
   --color-drop: oklch(8% 0.02 30 / 0.55);
   --color-wrong: oklch(76% 0.16 28);
   --font-display: "Jersey 25", "Bricolage Grotesque", ui-monospace, monospace;
@@ -29,7 +33,7 @@
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: 3.5rem;
-  --space-2xl: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5rem);
   --gutter: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 74rem) / 2));
   --radius: 6px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
