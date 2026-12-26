@@ -134,6 +134,8 @@ section figure img, .big img { width: 100%; border: 6px solid var(--color-paper)
 .stamps li + li b { font-size: 2.5rem; }
 .proof + .go { margin-top: var(--space-md); }
 .more { margin-top: var(--space-xl); }
+.said { display: grid; gap: var(--space-lg); max-width: 46rem; margin-top: var(--space-2xl); }
+.said blockquote p + footer { margin-top: var(--space-md); }
 
 .mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); padding: 0; list-style: none; }
 .mods li { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; padding: var(--space-xs); border: 3px solid var(--color-hair); border-radius: 12px; background: var(--color-bg-2); font-weight: 700; line-height: 1.2; }
