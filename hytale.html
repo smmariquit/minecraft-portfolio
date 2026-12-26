@@ -21,7 +21,7 @@
   <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/games/hytale-hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="tokens.css?v=proof1">
-  <link rel="stylesheet" href="styles.css?v=proof1">
+  <link rel="stylesheet" href="styles.css?v=mods2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Hytale server hosting", "serviceType": "Hytale server hosting", "description": "Hytale server hosting in the Philippines. I move your singleplayer world, add your mods and keep it online. From ₱750 a month through GCash.", "url": "https://hytale.stimmie.dev/", "image": "https://hytale.stimmie.dev/img/og.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "4 GB hosting", "description": "4 GB of memory and 10 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 750, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "8 GB hosting", "description": "8 GB of memory and 20 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "Server setup", "description": "One-time setup", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "PHP"}}]}</script>
 </head>
 <body class="hytale">
@@ -40,7 +40,7 @@
       <div class="intro">
         <h1>I'll host your Hytale server</h1>
         <p>Your friends can log in and play even when you're not around.</p>
-        <ul class="chips"><li>Singapore</li><li>Online 24/7</li><li>Pay by GCash</li></ul>
+        <ul class="chips"><li>Singapore</li><li>Online 24/7</li><li>Daily backups</li><li>Pay by GCash</li></ul>
         <div class="go">
           <a class="button main" href="https://m.me/stimmieuwu">Message me</a>
           <a class="button" href="#price">See the price</a>
@@ -62,6 +62,34 @@
       </div>
     </section>
 
+    <section id="mods">
+      <h2>Hytale mods I can install</h2>
+      <p>Hytale is in early access. Mods come from CurseForge.</p>
+      <ul class="mods txt">
+        <li><b>BetterMap</b>Your map shows more.</li>
+        <li><b>RPG Leveling And Stats</b>You level up and spend stat points.</li>
+        <li><b>Endgame &amp; QoL</b>You get more bosses and dungeons.</li>
+        <li><b>MMO Skill Tree</b>You train skills like an MMO.</li>
+        <li><b>Vein Mining</b>You mine a whole vein in one go.</li>
+      </ul>
+      <p>Your game and the server have to be on the exact same version. Update 8 broke some older plugins. I check yours first.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Hytale server settings</h2>
+      <p>There aren't many yet.</p>
+      <dl class="knobs">
+        <div><dt>PvP</dt><dd><i>On</i><i>Off</i></dd></div>
+        <div><dt>Fall damage</dt><dd><i>On</i><i>Off</i></dd></div>
+        <div><dt>Mobs</dt><dd><i>On</i><i>Off</i></dd></div>
+        <div><dt>Time</dt><dd><i>Runs</i><i>Frozen</i></dd></div>
+        <div><dt>Seed</dt><dd><i>Random</i><i>Your own</i></dd></div>
+        <div><dt>Whitelist</dt><dd><i>On</i><i>Off</i></dd></div>
+        <div><dt>Updates</dt><dd><i>Off</i><i>When empty</i><i>On a schedule</i></dd></div>
+      </dl>
+      <p>The server saves a backup every 30 minutes.</p>
+    </section>
+
     <section id="price" class="band">
       <h2>Hytale server price</h2>
       <div class="split">
@@ -72,7 +100,6 @@
         </ul>
         <div>
           <p>Hytale needs at least 4 GB of memory, and that's my ₱750 plan. If you have more than a few friends or you want mods, get 8 GB for ₱1,200.</p>
-          <p>I play from Laguna and get around 35 ms. If your world gets wrecked, I can bring back any day from the last week. You pay at the start of each month.</p>
         </div>
       </div>
     </section>

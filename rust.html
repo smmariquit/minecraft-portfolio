@@ -21,7 +21,7 @@
   <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/games/rust-hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="tokens.css?v=proof1">
-  <link rel="stylesheet" href="styles.css?v=proof1">
+  <link rel="stylesheet" href="styles.css?v=mods2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Rust server hosting", "serviceType": "Rust server hosting", "description": "Rust server hosting and setup in the Philippines. I install your plugins, handle the monthly wipe and give you a price before anything starts.", "url": "https://rust.stimmie.dev/", "image": "https://rust.stimmie.dev/img/og.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "Server setup", "description": "One-time setup", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "PHP"}}]}</script>
 </head>
 <body class="rust">
@@ -40,7 +40,7 @@
       <div class="intro">
         <h1>I'll set up your Rust server</h1>
         <p>Tell me your map size, your plugins and how many people you expect. I'll send you a price.</p>
-        <ul class="chips"><li>Singapore</li><li>Online 24/7</li><li>Pay by GCash</li></ul>
+        <ul class="chips"><li>Singapore</li><li>Online 24/7</li><li>Daily backups</li><li>Pay by GCash</li></ul>
         <div class="go">
           <a class="button main" href="https://m.me/stimmieuwu">Message me</a>
           <a class="button" href="#price">Why there's no price</a>
@@ -59,6 +59,36 @@
         <h2>Vanilla or modded</h2>
         <p>I can leave it vanilla or install Oxide and the plugins you want. Send me the names, or a server you like playing on.</p>
       </div>
+    </section>
+
+    <section id="mods">
+      <h2>Rust plugins I can install</h2>
+      <p>These run on the server. Nobody downloads anything.</p>
+      <ul class="mods txt">
+        <li><b>GatherManager</b>You set how fast everyone gathers.</li>
+        <li><b>StackSizeController</b>You carry bigger stacks.</li>
+        <li><b>Kits</b>New players get a starter kit.</li>
+        <li><b>NTeleportation</b>You set a home and teleport to friends.</li>
+        <li><b>BetterLoot</b>You choose what crates drop.</li>
+        <li><b>Backpacks</b>Everyone gets extra bag space.</li>
+        <li><b>QuickSmelt</b>Furnaces smelt faster.</li>
+        <li><b>FurnaceSplitter</b>Ore splits across the furnace by itself.</li>
+      </ul>
+      <p>Some of these are old. I test each one on the current Rust version first.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Rust server settings</h2>
+      <p>You choose the map and how often it wipes.</p>
+      <dl class="knobs">
+        <div><dt>Map size</dt><dd><i>1000</i><i>3000</i><i>4500</i><i>6000</i></dd></div>
+        <div><dt>Seed</dt><dd><i>Random</i><i>Your own</i></dd></div>
+        <div><dt>Gather rate</dt><dd><i>1x</i><i>2x</i><i>5x</i><i>10x</i></dd></div>
+        <div><dt>Wipe</dt><dd><i>Weekly</i><i>Every two weeks</i><i>Monthly</i></dd></div>
+        <div><dt>Wipe time</dt><dd><i>You pick the day and hour</i></dd></div>
+        <div><dt>Max players</dt><dd><i>You pick</i></dd></div>
+      </dl>
+      <p>Rust forces a wipe on the first Thursday of every month.</p>
     </section>
 
     <section id="price" class="band">
