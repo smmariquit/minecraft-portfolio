@@ -58,7 +58,8 @@
     .copy img { display: inline-block; width: 1.2rem; vertical-align: -.23rem; margin-left: .25rem; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     section, footer { padding: 0; }
-    section[id], footer[id], .project[id] { scroll-margin-top: 6rem; }
+    section[id], footer[id], details[id] { scroll-margin-top: 6rem; }
+    .project[id] { scroll-margin-top: 10rem; }
     .heading { justify-content: space-between; margin-bottom: .8rem; }
     .step { gap: .5rem; margin: 0; }
     .step button { display: grid; place-items: center; padding: 0 0 .15rem; width: 2.75rem; height: 2.75rem; font-size: 1.45rem; border: 1px solid var(--color-hair); border-radius: 50%; color: var(--color-ink); }
@@ -128,7 +129,7 @@
   <main>
     <div class="hello">
       <h1>Hi! I’m <a href="https://stimmie.dev/">Stimmie</a>, a Minecraft plugin developer from the Philippines.</h1>
-      <p>I write <strong>Java plugins for Paper</strong> and set up servers on your host. I can also help your friends on Bedrock join your Java world.</p>
+      <p>I’ve been managing Minecraft servers since 2017. I build <strong>plugins for Paper</strong> and set up Java and Bedrock crossplay on your host.</p>
       <div class="actions">
         <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
         <button class="copy" type="button" hidden>Copy Discord <img src="/img/shipbits/clipboard.svg" width="20" height="20" alt=""></button>
@@ -167,6 +168,15 @@
           <p>I wrote an EssentialsX add-on for <a href="https://crib.stimmie.dev/">The Crib</a> that saves up to five locations. <code>/back list</code> lets you pick one.</p>
           <noscript><p>Here, <code>/back 1</code> takes you to the shop and <code>/back 2</code> takes you to the cave.</p></noscript>
           <a href="https://builtbybit.com/threads/746407/">See my Paper plugin listing ↗</a>
+        </article>
+        <article class="project" id="soupmc">
+          <div class="scene">
+            <img src="/img/soupmc/mob-drops.png" alt="SoupMC’s Mob Drops menu with the cursor on Return" loading="lazy">
+            <h3>SoupMC</h3>
+          </div>
+          <p>I made the sidebar and menus for SoupMC. Players could check the odds of getting an enchanted book before opening a Ballot Bowl.</p>
+          <a href="/img/soupmc/ballot-bowl.png">See the Ballot Bowl preview ↗</a>
+          <a href="/img/soupmc/mob-drops.png">Open Mob Drops ↗</a>
         </article>
         <article class="project" id="what-if">
           <div class="scene">
@@ -209,9 +219,10 @@
         <summary>I’ll move your server to a new host for $180.</summary>
         <p>You’ll get the panel setup, a test restore and 30 days of fixes. <a href="https://builtbybit.com/threads/745082/">Compare the three packages on BuiltByBit.</a></p>
       </details>
-      <details>
+      <details id="plugin-fixes">
         <summary>Can you fix just one plugin?</summary>
-        <p>Yes. Send me the error and tell me what changed. I’ll check whether a setting can fix it before I quote any code.</p>
+        <p>Yes. One owner could read the spawn leaderboards through walls. I switched the text on all five boards to Minecraft’s text displays and turned off <code>see-through</code>. The owner checked in game and confirmed the fix.</p>
+        <p><a href="#contact">Send me the error and what changed.</a> I’ll check the settings before I quote any code.</p>
       </details>
       <details>
         <summary>Can my Bedrock friends join my Java server?</summary>
@@ -221,7 +232,7 @@
   </main>
   <footer class="content" id="contact">
     <h2>What’s happening on your server?</h2>
-    <p>You’ll find me on BuiltByBit as <a href="https://builtbybit.com/members/himitsu.141037/">himitsu</a>. My Discord is <strong id="handle">stimmieuwu</strong>. Please don’t send passwords.</p>
+    <p>You’ll find me on BuiltByBit as <a href="https://builtbybit.com/members/himitsu.141037/">himitsu</a>. My Discord is <strong id="handle">stimmieuwu</strong>.</p>
     <div class="actions">
       <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
       <a href="https://m.me/61598280233444">Messenger ↗</a>
@@ -236,8 +247,14 @@
     const projects = [...rail.children];
     const steps = document.querySelector('.step');
     const distance = () => projects[1].offsetLeft - projects[0].offsetLeft;
-    const initial = projects.indexOf(document.getElementById(location.hash.slice(1)));
-    rail.scrollLeft = (initial < 0 ? 1 : initial) * distance();
+    function showLinkedWork() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches('details')) target.open = true;
+      if (projects.includes(target)) rail.scrollLeft = projects.indexOf(target) * distance();
+    }
+    rail.scrollLeft = distance();
+    showLinkedWork();
+    window.addEventListener('hashchange', showLinkedWork);
     const currentIndex = () => Math.max(0, Math.min(projects.length - 1, Math.round(rail.scrollLeft / distance())));
     function showCurrent() {
       const current = currentIndex();

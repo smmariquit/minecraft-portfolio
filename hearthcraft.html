@@ -3,128 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HearthCraft, 2018 to 2025 | Stimmie’s Game Servers</title>
-  <meta name="description" content="How we kept HearthCraft’s main Minecraft world for nearly six years while refreshing the places players mined.">
+  <title>HearthCraft Museum | 2018 to 2025</title>
+  <meta name="description" content="Players shared these screenshots from HearthCraft’s birthdays, their builds and the farewell at spawn in April 2025.">
   <link rel="canonical" href="https://minecraft.stimmie.dev/hearthcraft">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://minecraft.stimmie.dev/img/og/stimmies/hearthcraft.jpg">
-  <meta property="og:image:alt" content="The kalachuchi above a sunset on HearthCraft.">
-  <meta property="og:title" content="HearthCraft, 2018 to 2025">
-  <meta name="theme-color" content="#171417">
-  <link rel="icon" type="image/png" href="/img/kalachuchi-180.png">
-  <link rel="apple-touch-icon" href="/img/kalachuchi-180.png">
-  <link rel="stylesheet" href="tokens.css?v=lantern2">
-  <link rel="stylesheet" href="styles.css?v=shipbits1">
-  <script type="module" src="/hearthcraft-gallery.js"></script>
+  <meta property="og:image" content="https://minecraft.stimmie.dev/img/museum/12.webp">
+  <meta property="og:title" content="HearthCraft Museum | 2018 to 2025">
+  <meta name="theme-color" content="#101b2c">
+  <link rel="icon" type="image/png" href="/img/museum/logo.png">
+  <link rel="apple-touch-icon" href="/img/museum/logo.png">
+  <link rel="stylesheet" href="/album.css?v=album3">
+  <script>
+    const view = new URLSearchParams(location.search).get('view')
+    if (view === 'spawn' || ['#leaderboards','#history'].includes(location.hash)) {
+      document.documentElement.classList.add('walking')
+      document.querySelector('link[rel="stylesheet"]').href = '/hearthcraft.css?v=load4'
+    } else if (view === 'photos') {
+      document.documentElement.classList.add('browsing')
+    }
+  </script>
+  <script type="module" src="/album.js?v=load4"></script>
 </head>
-<body class="studio detail" id="top">
-  <header class="dock">
-    <nav aria-label="Main">
-      <a href="#top" aria-label="Stimmie’s Game Servers, back to top"><img src="/img/kalachuchi-180.png" alt="" width="32" height="32"></a>
-      <a href="https://games.stimmie.dev/">Games</a>
-      <a href="https://minecraft.stimmie.dev/">Minecraft</a>
-      <a href="#world">World</a>
-      <a href="#gallery">Gallery</a>
-    </nav>
+<body>
+<main id="gallery" class="hc-gallery">
+  <div id="spawn-loader" style="display:none">
+    <div class="hearth-mark" aria-hidden="true"></div>
+    <div id="load-status" role="status">Opening HearthCraft’s spawn…</div>
+    <div class="xp" aria-hidden="true"></div>
+    <a href="/hearthcraft">Back to photos</a>
+  </div>
+  <div id="experience" hidden inert>
+  <div id="hall">
+    <img id="flat" loading="lazy" src="/img/museum/12.webp" alt="">
+  </div>
+  <header>
+    <h1><img src="/img/museum/logo.webp" width="42" alt="">HearthCraft</h1>
+    <output id="coords"></output>
+    <a id="return" href="/hearthcraft">Photo museum</a>
+    <button id="graphics" aria-label="Graphics" title="Graphics" aria-haspopup="dialog"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M0 3h3V1h3v2h10v2H6v2H3V5H0zm0 8h10V9h3v2h3v2h-3v2h-3v-2H0z"/></svg></button>
+    <button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button>
   </header>
-
-  <main>
-    <div class="hello">
-        <h1>HearthCraft</h1>
-        <p>I opened HearthCraft in October 2018 on Minecraft 1.12. Over 40,000 players joined before we closed in April 2025.</p>
-        <p class="rate">We kept the same main world from <strong>July 2019</strong> until the last day.</p>
-        <div>
-          <a href="#world">See how it worked</a>
-          <a href="#gallery">Browse the gallery</a>
-        </div>
+  <nav aria-label="Museum controls">
+<button id="home" aria-label="Spawn" title="Spawn (1)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#e37742" d="M1 7h2V5h2V3h2V1h2v2h2v2h2v2h2v2H1z"/><path fill="#ffda93" d="M3 9h10v6H3z"/><path fill="#653c30" d="M7 10h3v5H7z"/></svg></button>
+<button id="atlas" aria-label="Map" title="Map (2)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#edcc8d" d="M1 3l5-2 5 2 4-2v12l-4 2-5-2-5 2z"/><path fill="#699853" d="M2 5h2V4h3v2h2v4H5v2H2zm9 5h3v3h-3z"/><path stroke="#7ec9ed" stroke-width="2" d="M12 2v4H8v4H6v3"/></svg></button>
+<button id="overview" aria-label="Aerial view" title="Aerial view (3)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#7baf83" d="M0 14v-2h2v-2h2V8h2V6h2V4h2v2h2v2h2v2h2v4z"/><path fill="#fff7d3" d="M4 8h2V6h2V4h2v2h2v2h-2v2H8V8z"/><path fill="#ffbe53" d="M1 1h4v4H1z"/></svg></button>
+<button id="fly" aria-label="Flight" title="Flight (4)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#7cc8dd" d="M1 2h5v2h4v2h2v2h2v3h1v3h-4v-2H7v-2H5V8H3V6H1z"/><path fill="#e3faff" d="M1 2h6v2h3v2h2v2h-2V6H7V4H1zm2 4h4v2H3zm4 3h3v2H7z"/></svg></button>
+<button id="sun" aria-label="Daylight" title="Daylight (5)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffdb68" d="M5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 0h2v3H7zm0 13h2v3H7zM0 7h3v2H0zm13 0h3v2h-3zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2z"/><path fill="#fff9ce" d="M6 5h4v2H7v2H5V6h1z"/></svg></button>
+<button id="map" aria-label="Photos" title="Photos (6)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#f8ead3" d="M1 2h14v12H1z"/><path fill="#589bd9" d="M2 3h12v8H2z"/><path fill="#5d9141" d="M2 9h2V7h3v2h3V6h2v2h2v3H2z"/><path fill="#fce679" d="M4 4h2v2H4z"/></svg></button>
+<button id="book" aria-label="Guestbook" title="Guestbook (7)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#a45338" d="M1 3h14v11H1z"/><path fill="#ffe8bf" d="M1 2h5v1h2v10H6v-1H1zm14 0h-5v1H9v10h1v-1h5z"/><path stroke="#945829" d="M2 5h4m-4 3h4m4-3h4m-4 3h4"/></svg></button>
+<button id="help" aria-label="Guide" title="Guide (8)"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff3cf" d="M4 1h8v2h2v4h-2v2h-2v2H7V8h2V6h2V4H6v2H3V3h1zm3 12h3v3H7z"/></svg></button>
+  </nav>
+  <div id="aim" aria-hidden="true"></div>
+  <dialog id="video" aria-labelledby="graphics-title">
+    <form method="dialog">
+      <h2 id="graphics-title">Graphics</h2>
+      <label>Shaders <input type="checkbox" id="shaders"></label>
+      <label>View distance
+        <select id="range">
+          <option value="64">64 blocks</option>
+          <option value="160">160 blocks</option>
+          <option value="288">288 blocks</option>
+          <option value="800">Whole island</option>
+        </select>
+      </label>
+      <button>Done</button>
+    </form>
+  </dialog>
+  <dialog id="travel">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <button id="whole">Whole island</button>
+    <h2>Spawn map</h2>
+    <div id="chart"><img id="island" alt="Spawn from above, north at the top"><svg viewBox="0 0 448 448" aria-hidden="true"></svg><div id="warps"></div><i></i></div>
+  </dialog>
+  <div id="markers"></div>
+  <div id="stick" hidden aria-hidden="true"><i></i></div>
+  <div id="flight" hidden>
+    <button id="up" aria-label="Jump or fly up">▲</button>
+    <button id="down" aria-label="Fly down">▼</button>
+  </div>
+  <p id="hint">Loading HearthCraft’s spawn…</p>
+  <dialog id="art"><form method="dialog"><button aria-label="Close">×</button></form><h2>Map art</h2><a id="original" target="_blank" rel="noopener" aria-label="Open full-size map artwork"><img id="painting" alt="Map displayed at spawn"></a></dialog>
+  <dialog id="sign"><form method="dialog"><button aria-label="Close">×</button></form><h2>Spawn sign</h2><p></p></dialog>
+  <dialog id="artifact">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2></h2><p></p><button id="related"></button>
+  </dialog>
+  <dialog id="plan">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2>Photo album</h2>
+    <div id="rooms"></div>
+    <a href="/hearthcraft?view=photos">All 366 photos</a>
+  </dialog>
+  <dialog id="guide">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2>HearthCraft</h2>
+    <p>Open the map to jump to a landmark. Select a sign to read it or a framed map to see it up close.</p>
+    <div id="walk">
+      <p class="desktop">Click to look around. Press <kbd>Esc</kbd> to release the mouse. Move with <kbd>WASD</kbd> and double tap <kbd>W</kbd> to sprint.</p>
+      <p class="desktop">Press <kbd>Space</kbd> to jump or double tap to fly. Hold <kbd>Shift</kbd> to descend. Press <kbd>F1</kbd> to hide the controls.</p>
+      <p class="touch">Drag to look around and use the stick to walk. Tap ▲ to jump or double tap to fly. Hold ▼ to descend.</p>
+      <p class="desktop">Use <kbd>1</kbd> for spawn, <kbd>2</kbd> for the map and <kbd>3</kbd> for an aerial view.</p>
     </div>
-    <figure class="vista">
-        <img src="img/hc-pond-2020.webp" alt="Lanterns over a pond between paths and timber houses" width="1366" height="724" fetchpriority="high">
-        <figcaption>This is how HearthCraft looked in March 2020.</figcaption>
-    </figure>
-
-    <section id="world">
-      <h2>Where do you mine when the world fills up?</h2>
-      <div class="story">
-        <div>
-          <p>Players wanted fresh places to mine. They also wanted to come back after a long break and find their houses right where they left them.</p>
-          <p>We gave them separate worlds for gathering resources. We could reset those every month and leave the towns alone.</p>
-        </div>
-        <div>
-          <p>In December 2020, we made the main End permanent too. Players could build there and use <code>/warp resourceend</code> to explore a fresh End.</p>
-          <p>In May 2024, we added a warning when someone set a home in a resource world. Players needed to know the place they’d picked was temporary.</p>
-        </div>
-      </div>
-      <figure class="vista">
-        <img src="img/hc-gate-2025.webp" width="1365" height="768" loading="lazy" alt="A path leading to an illuminated gate between two towers at night">
-        <figcaption>This screenshot comes from April 5, 2025, the month HearthCraft closed.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2>What changed over the years</h2>
-      <div class="row">
-        <figure style="--r: 1.15">
-          <img src="img/two-years.webp" alt="A cake above the second anniversary sign on HearthCraft" loading="lazy">
-          <figcaption>HearthCraft turned two in October 2020.</figcaption>
-        </figure>
-        <div style="flex: 1; min-width: 0">
-          <p><strong>April 2020.</strong> We traced lag to the plugin that displayed the scoreboard and replaced it.</p>
-          <p><strong>April 2021.</strong> After a rollback, we cut the time between backups from six hours to three.</p>
-          <p><strong>June 2024.</strong> People could join with Minecraft 1.21 and keep playing in the same world.</p>
-          <p>You can still browse the site and the ranks we offered. The store is an archive and checkout is disabled.</p>
-          <div class="links">
-            <a href="https://old.hearthcraft.net">Visit the old site</a>
-            <a href="https://store.hearthcraft.net">Explore the store</a>
+    <p>Open Graphics to change the view distance or turn shaders on and off.</p>
+    <p>Visit the <a href="https://old.hearthcraft.net">old website</a>, the <a href="https://store.hearthcraft.net">archived store</a> or the <a href="https://hearthcraft.net">original gallery</a>.</p>
+  </dialog>
+  <dialog id="guest">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+      <section id="reviews" class="hc-feedback">
+        <h2>Guestbook</h2>
+        <blockquote aria-live="polite">“the staff are always open to hear what the players have to say”</blockquote>
+        <div class="hc-byline">
+          <a href="https://discord.com/channels/503217977634848769/692915062242934844/814990656199983104" target="_blank" rel="noopener">Discord, 2021-02-27 ↗</a>
+          <div class="hc-controls" hidden>
+            <button type="button" aria-label="Previous player review">←</button>
+            <span>1 of 12</span>
+            <button type="button" aria-label="Next player review">→</button>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="gallery">
-      <h2>HearthCraft through the players’ eyes</h2>
-      <div class="hc-gallery">
-        <div class="hc-photos">
-          <a href="/img/hearthcraft/115.webp"><img loading="lazy" src="/img/hearthcraft/115-thumb.webp" width="720" height="375" alt="A path through the trees on HearthCraft at sunset"></a>
-          <a href="/img/hearthcraft/129.webp"><img loading="lazy" src="/img/hearthcraft/129-thumb.webp" width="380" height="198" alt="Lanterns under pink blossoms"></a>
-          <a href="/img/hearthcraft/233.webp"><img loading="lazy" src="/img/hearthcraft/233-thumb.webp" width="380" height="214" alt="The finish line on an ice track"><span>12 photos</span></a>
-        </div>
-        <div class="hc-feedback">
-          <h3>From HearthCraft’s player reviews</h3>
-          <blockquote aria-live="polite">“the staff are always open to hear what the players have to say”</blockquote>
-          <div class="hc-byline">
-            <a href="https://discord.com/channels/503217977634848769/692915062242934844/814990656199983104" target="_blank" rel="noopener">Discord, 2021-02-27 ↗</a>
-            <div class="hc-controls" hidden>
-              <button type="button" aria-label="Previous player review">←</button>
-              <span>1 of 12</span>
-              <button type="button" aria-label="Next player review">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p><a href="https://hearthcraft.net">Visit the HearthCraft archive</a></p>
-    </section>
-    <section>
-      <h2>What kept people playing?</h2>
-      <div class="story">
-        <p>In our Discord reviews, one player listed the features they liked, from the auctions to the mob arena. What kept them coming back was how readily other players helped them.</p>
-        <p>Another player missed the freedom of the early economy. Mining paid so much better than other activities that they felt pushed to spend their time underground.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="signoff">
-    <a href="https://m.me/stimmieuwu">Message me on Messenger <span aria-hidden="true">↗</span></a>
-    <a href="#top" aria-label="Back to top"><span>Back to top</span> ↑</a>
-    <p>© 2026 <a href="https://stimmie.dev">Stimmie</a>. I’m not affiliated with the companies that make these games.</p>
-    <nav aria-label="Footer">
-      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://minecraft.stimmie.dev/review">Leave a review</a>
-      <details>
-        <summary>Profiles</summary>
-        <a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a><a href="https://github.com/smmariquit">GitHub</a>
-      </details>
+      </section>
+  </dialog>
+  </div>
+  <article class="album hc-photos">
+    <div class="mast">
+      <h1><img src="/img/museum/logo.webp" width="52" height="32" alt="">HearthCraft<img src="/img/museum/hearthchan.webp" alt="HearthChan" width="45" height="45"></h1>
+      <span>2018 – 2025</span>
+      <a class="browse" href="/hearthcraft?view=photos">All photos</a>
+      <a class="visit" href="/hearthcraft?view=spawn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 1 22 6.5V17L12 23 2 17V6.5ZM2 6.5 12 12l10-5.5M12 12v11"/></svg>3D spawn</a>
+    </div>
+    <nav class="links" aria-label="HearthCraft">
+      <a href="https://discord.gg/hearthcraft-smp-503217977634848769">Discord</a>
+      <a href="https://instagram.com/hearthcraf">Instagram</a>
+      <a href="https://hearthcraft.net/about">About</a>
+      <a href="https://hearthcraft.net/why">Why?</a>
+      <a href="https://www.planetminecraft.com/server/hearthcraft-4239364/">PlanetMinecraft</a>
+      <a href="https://old.hearthcraft.net">Old website</a>
+      <a href="https://store.hearthcraft.net">Old store</a>
+      <a href="https://hearthcraft.net">Original gallery</a>
     </nav>
-  </footer>
+    <template id="photo-search">
+      <div class="finder" role="search">
+        <label for="find-photo" aria-label="Search photos"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h6v2H3zM1 3h2v6H1zm8 0h2v6H9zM3 9h6v2H3zm6 0h2v2H9zm2 2h2v2h-2zm2 2h2v2h-2z"/></svg></label>
+        <input id="find-photo" type="search" aria-label="Search photos by subject or date" placeholder="Search photos" autocomplete="off">
+        <output for="find-photo"></output>
+      </div>
+      <p class="no-results" hidden>No photos matched. <button type="button">Clear search</button></p>
+    </template>
+    <div class="opening"><figure><a href="/img/museum/12.webp" data-source="503218510433091594/1364616752889200721" data-date="2025-04-23"><img width="1680" height="945" loading="lazy" fetchpriority="high" src="/img/museum/12.webp" alt="Players gather on the goodbye sign under fireworks."></a><figcaption><time datetime="2025-04-23">Shared April 23, 2025</time></figcaption></figure></div>
+    <div class="tribute">
+      <q>One day, we'll look back at where we started and be amazed by how far we've come</q>
+      <cite>Technoblade</cite>
+    </div>
+    <section>
+      <aside class="history" hidden aria-label="Signs from the history wall">
+        <button type="button" aria-label="Previous sign">←</button>
+        <div class="plank" aria-live="polite"></div>
+        <button type="button" aria-label="Next sign">→</button>
+        <a href="/hearthcraft?view=spawn#history">Visit the history wall in 3D</a>
+      </aside>
+      <blockquote>“Added a roller coaster to tour you at the spawn! It's in front of /spawn.”<cite>HearthCraft changelog, October 7, 2020</cite></blockquote>
+      <div class="prints"><figure><a href="/img/museum/02.webp" data-source="https://hearthcraft.net/gallery/2020-10-01_09.02.32.webp" data-date="2020-10-01"><img width="1365" height="768" loading="lazy" src="/img/museum/02.webp" alt="A cake tops the second anniversary sign."></a><figcaption><time datetime="2020-10-01">October 1, 2020</time></figcaption></figure><figure><a href="/img/museum/03.webp" data-source="https://hearthcraft.net/gallery/2020-10-28_15.11.14.webp" data-date="2020-10-28"><img width="1365" height="768" loading="lazy" src="/img/museum/03.webp" alt="Red lanterns hang above a street lined with bamboo."></a><figcaption><time datetime="2020-10-28">October 28, 2020</time></figcaption></figure></div>
+      <blockquote>“Added the /rtp hot tub! Tell new people to jump in the hot tub for the laughs :DDD”<cite>HearthCraft changelog, October 26, 2020</cite></blockquote>
+      <div class="prints"><figure><a href="/img/museum/04.webp" data-source="https://hearthcraft.net/gallery/2021-02-20_00.17.14.webp" data-date="2021-02-20"><img width="1365" height="768" loading="lazy" src="/img/museum/04.webp" alt="Tall trees rise above a tiny island with a sandy shore."></a><figcaption><time datetime="2021-02-20">February 20, 2021</time></figcaption></figure><figure><a href="/img/museum/05.webp" data-source="805875826356519022/865434295044931594" data-date="2021-07-16"><img width="1680" height="945" loading="lazy" src="/img/museum/05.webp" alt="A player stands on the deck of a wooden sailing ship."></a><figcaption><time datetime="2021-07-16">July 16, 2021</time></figcaption></figure></div>
+      <p>The sign for HearthCraft’s fourth birthday says there were 101 players online.</p>
+      <div class="prints"><figure><a href="/img/museum/06.webp" data-source="1025529286934929409/1034672083982102528" data-date="2022-10-26"><img width="1680" height="890" loading="lazy" src="/img/museum/06.webp" alt="A cottage sits between two mountains."></a><figcaption><time datetime="2022-10-26">October 26, 2022</time></figcaption></figure><figure><a href="/img/museum/07.webp" data-source="https://hearthcraft.net/gallery/2023-11-27_18.15.57.webp" data-date="2023-11-27"><img width="1366" height="724" loading="lazy" src="/img/museum/07.webp" alt="Players gather beside a campfire and a stone arch."></a><figcaption><time datetime="2023-11-27">November 27, 2023</time></figcaption></figure></div>
+      <p>The main world went almost six years without a reset. You could still use <code>/home</code> to get back to a house you’d built in 2019.</p>
+      <figure><a href="/img/hearthcraft/25.webp" data-source="805875826356519022/1198276970530750496" data-date="2024-01-20"><img width="1600" height="848" loading="lazy" src="/img/hearthcraft/25.webp" alt="A golden tree in a glass hall"></a><figcaption><time datetime="2024-01-20">January 20, 2024</time></figcaption></figure>
+      <div class="prints"><figure><a href="/img/hearthcraft/57.webp" data-source="805875826356519022/1232076410080858153" data-date="2024-04-22"><img width="1600" height="848" loading="lazy" src="/img/hearthcraft/57.webp" alt="A player-built ocean liner"></a><figcaption><time datetime="2024-04-22">April 22, 2024</time></figcaption></figure><figure><a href="/img/museum/08.webp" data-source="805875826356519022/1232076410080858153" data-date="2024-04-22"><img width="1680" height="890" loading="lazy" src="/img/museum/08.webp" alt="Four funnels light up the ocean liner at night."></a><figcaption><time datetime="2024-04-22">April 22, 2024</time></figcaption></figure></div>
+      <div class="prints"><figure><a href="/img/hearthcraft/80.webp" data-source="805875826356519022/1258512333760888882" data-date="2024-07-04"><img width="1600" height="848" loading="lazy" src="/img/hearthcraft/80.webp" alt="A Ferris wheel along the waterfront"></a><figcaption><time datetime="2024-07-04">July 4, 2024</time></figcaption></figure><figure><a href="/img/museum/09.webp" data-source="805875826356519022/1258512333760888882" data-date="2024-07-04"><img width="1680" height="890" loading="lazy" src="/img/museum/09.webp" alt="A train crosses a viaduct above the trees."></a><figcaption><time datetime="2024-07-04">July 4, 2024</time></figcaption></figure></div>
+      <p>For HearthCraft’s sixth birthday, players posted their screenshots in <a href="https://discord.com/channels/503217977634848769/1025529286934929409/1290816189123264637">#anniversary-screenshots</a>.</p>
+      <figure><a href="/img/hearthcraft/114.webp" data-source="1025529286934929409/1290816189123264637" data-date="2024-10-01"><img width="1600" height="900" loading="lazy" src="/img/hearthcraft/114.webp" alt="A glowing ring between two purple towers"></a><figcaption><time datetime="2024-10-01">October 1, 2024</time></figcaption></figure>
+      <div class="prints"><figure><a href="/img/hearthcraft/115.webp" data-source="1025529286934929409/1291052031573885030" data-date="2024-10-02"><img width="1600" height="834" loading="lazy" src="/img/hearthcraft/115.webp" alt="A path through the trees at sunset"></a><figcaption><time datetime="2024-10-02">October 2, 2024</time></figcaption></figure><figure><a href="/img/hearthcraft/129.webp" data-source="1025529286934929409/1292591260737081354" data-date="2024-10-06"><img width="1600" height="834" loading="lazy" src="/img/hearthcraft/129.webp" alt="Lanterns under a pink blossom canopy"></a><figcaption><time datetime="2024-10-06">October 6, 2024</time></figcaption></figure></div>
+      <div class="prints"><figure><a href="/img/museum/10.webp" data-source="1025529286934929409/1293377041009348609" data-date="2024-10-09"><img width="1680" height="945" loading="lazy" src="/img/museum/10.webp" alt="A rocket stands on a launchpad at sunset."></a><figcaption><time datetime="2024-10-09">October 9, 2024</time></figcaption></figure><figure><a href="/img/hearthcraft/161.webp" data-source="805875826356519022/1297417498605654037" data-date="2024-10-20"><img width="1600" height="1108" loading="lazy" src="/img/hearthcraft/161.webp" alt="A hillside tower and beacon at sunrise"></a><figcaption><time datetime="2024-10-20">October 20, 2024</time></figcaption></figure></div>
+      <div class="prints"><figure><a href="/img/hearthcraft/206.webp" data-source="1025529286934929409/1299574300956823627" data-date="2024-10-26"><img width="1600" height="1000" loading="lazy" src="/img/hearthcraft/206.webp" alt="A moonlit street lined with shops"></a><figcaption><time datetime="2024-10-26">October 26, 2024</time></figcaption></figure><figure><a href="/img/museum/11.webp" data-source="805875826356519022/1349052746933731428" data-date="2025-03-11"><img width="1323" height="1008" loading="lazy" src="/img/museum/11.webp" alt="A smaller yellow animal stands beside a giant pig."></a><figcaption><time datetime="2025-03-11">March 11, 2025</time></figcaption></figure></div>
+      <div class="prints"><figure><a href="/img/hearthcraft/233.webp" data-source="805875826356519022/1349461532395704390" data-date="2025-03-12"><img width="1600" height="900" loading="lazy" src="/img/hearthcraft/233.webp" alt="The checkered finish line on an ice track"></a><figcaption><time datetime="2025-03-12">March 12, 2025</time></figcaption></figure><figure><a href="/img/hearthcraft/234.webp" data-source="805875826356519022/1349461532395704390" data-date="2025-03-12"><img width="1600" height="900" loading="lazy" src="/img/hearthcraft/234.webp" alt="The ice track winding through the badlands"></a><figcaption><time datetime="2025-03-12">March 12, 2025</time></figcaption></figure></div>
+      <figure><a href="/img/hearthcraft/240.webp" data-source="503218510433091594/1358138141101391934" data-date="2025-04-05"><img width="1600" height="900" loading="lazy" src="/img/hearthcraft/240.webp" alt="The garden path at sunset"></a><figcaption><time datetime="2025-04-05">April 5, 2025</time></figcaption></figure>
+      <p>Players gathered at spawn on <a href="https://hearthcraft.net/why">April 18, 2025</a>, the last day of HearthCraft. Five days later, these screenshots appeared in Discord.</p>
+      <div class="prints"><figure><a href="/img/hearthcraft/294.webp" data-source="503218510433091594/1364616868974821397" data-date="2025-04-23"><img width="1600" height="900" loading="lazy" src="/img/hearthcraft/294.webp" alt="Fireworks over the goodbye sign"></a><figcaption><time datetime="2025-04-23">Shared April 23, 2025</time></figcaption></figure><figure><a href="/img/hearthcraft/299.webp" data-source="503218510433091594/1364617296248574033" data-date="2025-04-23"><img width="1920" height="1080" loading="lazy" src="/img/hearthcraft/299.webp" alt="Fireworks above the lanterns along the path at spawn."></a><figcaption><time datetime="2025-04-23">Shared April 23, 2025</time></figcaption></figure></div>
+    </section>
+    <footer>
+      <a class="browse" href="/hearthcraft?view=photos">All photos</a>
+      <a class="visit" href="/hearthcraft?view=spawn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 1 22 6.5V17L12 23 2 17V6.5ZM2 6.5 12 12l10-5.5M12 12v11"/></svg>3D spawn</a>
+      <a href="#gallery">Back to the first photo ↑</a>
+    </footer>
+    <nav class="links legal" aria-label="Legal">
+      <a href="https://hearthcraft.net/privacy">Privacy</a>
+      <a href="https://hearthcraft.net/terms">Terms</a>
+    </nav>
+  </article>
+</main>
 </body>
 </html>

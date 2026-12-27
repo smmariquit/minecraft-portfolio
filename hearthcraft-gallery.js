@@ -1,4 +1,4 @@
-const photos = [
+const featured = [
   ["115.webp", "1025529286934929409/1291052031573885030", "2024-10-02", "A path through the trees at sunset"],
   ["129.webp", "1025529286934929409/1292591260737081354", "2024-10-06", "Lanterns under a pink blossom canopy"],
   ["233.webp", "805875826356519022/1349461532395704390", "2025-03-12", "The checkered finish line on an ice track"],
@@ -29,9 +29,13 @@ const reviews = [
 ];
 
 const gallery = document.querySelector(".hc-gallery");
+const album = gallery.querySelectorAll(".hc-photos a[data-source]");
+const photos = album.length ? Array.from(album, link => [
+  link.pathname, link.dataset.source, link.dataset.date, link.querySelector("img").alt
+]) : featured;
 const viewer = document.createElement("dialog");
 viewer.className = "hc-viewer";
-viewer.setAttribute("aria-label", "HearthCraft Discord");
+viewer.setAttribute("aria-label", "HearthCraft photos");
 viewer.innerHTML = `
   <div class="hc-controls">
     <button aria-label="Previous" type="button">←</button>
@@ -48,27 +52,57 @@ const picture = new Image();
 const original = viewer.querySelector(".hc-original");
 const source = viewer.querySelector(".hc-source");
 let index;
+let visible = photos.map((_,i) => i);
 
 function show(position) {
-  index = (position + photos.length) % photos.length;
-  const [file, post, date, description] = photos[index];
-  viewer.querySelector("span").textContent = "Photo " + (index + 1) + " of " + photos.length;
-  original.href = picture.src = "/img/hearthcraft/" + file;
+  index = (position + visible.length) % visible.length;
+  const photo = visible[index];
+  const [file, post, date, description] = photos[photo];
+  viewer.dataset.photo = photo;
+  viewer.querySelector("span").textContent = "Photo " + (index + 1) + " of " + visible.length;
+  original.href = picture.src = album.length ? file : "/img/hearthcraft/" + file;
   picture.alt = description;
   original.replaceChildren(picture);
-  viewer.querySelector("p").textContent = description;
-  source.href = "https://discord.com/channels/503217977634848769/" + post;
-  source.textContent = "Discord post, " + date + " ↗";
+  viewer.querySelector("p").textContent = album[photo]?.dataset.story || description;
+  const archive = post.startsWith("https://hearthcraft.net/gallery/");
+  source.href = archive ? post : "https://discord.com/channels/503217977634848769/" + post;
+  source.textContent = (archive ? "HearthCraft screenshot, " : "Discord post, ") + date + " ↗";
+  if (album[photo]?.dataset.id) {
+    history.replaceState(history.state, "", "#photo-" + album[photo].dataset.id);
+  }
   viewer.scrollTop = 0;
 }
 
-for (const link of gallery.querySelectorAll(".hc-photos a")) {
+for (const link of album.length ? album : gallery.querySelectorAll(".hc-photos a")) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    show(photos.findIndex(([file]) => link.pathname.endsWith("/" + file)));
+    if (album.length) visible = photos.map((_,i) => i).filter(i => !album[i].hidden);
+    const selected = visible.findIndex(i => album.length ? album[i] === link : link.pathname.endsWith("/" + photos[i][0]));
+    if (selected < 0) return;
+    if (link.dataset.id && !location.hash.startsWith("#photo-")) {
+      history.pushState({ fromGrid: true }, "", "#photo-" + link.dataset.id);
+    }
+    show(selected);
     viewer.showModal();
   });
+}
+if (album[0]?.dataset.id) {
+  function openFromHash() {
+    const selected = Array.from(album).findIndex(link => "#photo-" + link.dataset.id === location.hash);
+    if (selected < 0) {
+      if (viewer.open) viewer.close();
+    } else if (!album[selected].hidden) {
+      album[selected].click();
+    }
+  }
+  viewer.addEventListener("close", () => {
+    if (viewer.open || !location.hash.startsWith("#photo-")) return;
+    if (history.state?.fromGrid) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  });
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 }
 previous.onclick = () => show(index - 1);
 next.onclick = () => show(index + 1);
