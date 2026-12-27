@@ -17,56 +17,48 @@
   <meta property="og:url" content="https://rust.stimmie.dev/">
   <meta property="og:image" content="https://rust.stimmie.dev/img/og/rust.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#241710">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=lantern2">
-  <link rel="apple-touch-icon" href="img/icon-512.png?v=lantern2">
-  <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#171417">
+  <link rel="icon" type="image/png" href="/img/kalachuchi-180.png">
+  <link rel="apple-touch-icon" href="/img/kalachuchi-180.png">
   <link rel="preload" href="img/games/rust-hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="tokens.css?v=lantern2">
-  <link rel="stylesheet" href="styles.css?v=postcard1">
+  <link rel="stylesheet" href="styles.css?v=flower27b">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "brand": {"@type": "Brand", "name": "Stimmie’s Game Servers"}, "name": "Rust server hosting", "serviceType": "Rust server hosting", "description": "Rust server hosting and setup in the Philippines. I install your plugins, handle the monthly wipe and give you a price before anything starts.", "url": "https://rust.stimmie.dev/", "image": "https://rust.stimmie.dev/img/og/rust.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "Server setup", "description": "One-time setup", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "PHP"}}]}</script>
 </head>
-<body class="rust">
-  <header class="top">
-    <a href="/"><img src="/img/stimmies.svg?v=postcard1" width="240" height="48" alt="Stimmie’s Game Servers"></a>
+<body class="studio detail" id="top">
+  <header class="dock">
     <nav aria-label="Main">
+      <a href="#top" aria-label="Stimmie’s Game Servers, back to top"><img src="/img/kalachuchi-180.png" alt="" width="32" height="32"></a>
       <a href="https://games.stimmie.dev/">Games</a>
+      <a href="https://minecraft.stimmie.dev/">Minecraft</a>
       <a href="#price">Prices</a>
       <a href="#servers">About</a>
-      <a class="main" href="https://m.me/stimmieuwu">Message me</a>
     </nav>
   </header>
 
   <main>
-    <div class="hero">
-      <img class="hero-bg" src="img/games/rust-hero.webp" alt="" width="1280" height="414" fetchpriority="high">
-      <div class="intro">
+    <div class="hello">
         <h1>Rust server hosting</h1>
         <p>Tell me your map size, your plugins and how many people you expect. I'll send you a price.</p>
         <p class="rate">I'll quote hosting separately. Setup starts at ₱500.</p>
-        <div class="go">
-          <a class="button main" href="https://m.me/stimmieuwu">Get a quote</a>
-          <a class="button" href="#price">Why there's no price</a>
-        </div>
-      </div>
-      <img class="cover" src="img/games/rust-card.webp" alt="Rust" width="460" height="215">
-    </div>
-
-    <section id="price" class="band">
-      <h2>Rust server price</h2>
-      <div class="split">
-        <ul class="tickets">
-          <li class="tk ask"><div class="stub"><b>12 GB</b>memory</div><div class="what"><b>Get a quote</b><span>This game needs a bigger machine than my plans have.</span></div></li>
-          <li class="tk own"><div class="stub"><b>Setup</b>one time</div><div class="what"><b>₱500 and up</b><span>I can work on your existing host.</span></div></li>
-        </ul>
         <div>
-          <p>Rust asks for 12 GB of free memory, and more on a big map. My usual plans stop at 8 GB. I'd have to get a bigger machine for you and price it first.</p>
-          <p>Already paying for a Rust server somewhere else? I can set that one up instead.</p>
+          <a href="https://m.me/stimmieuwu">Get a quote</a>
+          <a href="#price">Why there's no price</a>
         </div>
-      </div>
+    </div>
+    <figure class="vista"><img src="img/games/rust-hero.webp" alt="" width="1280" height="414" fetchpriority="high"></figure>
+
+    <section id="price">
+      <h2>Rust server price</h2>
+      <dl class="rates">
+        <div><dt>12 GB of memory</dt><dd>Get a quote</dd><dd>This game needs a bigger machine than my plans have.</dd></div>
+        <div><dt>One-time setup</dt><dd>₱500 and up</dd><dd>I can work on your existing host.</dd></div>
+      </dl>
+      <p>Rust asks for 12 GB of free memory, and more on a big map. My usual plans stop at 8 GB. I'd have to get a bigger machine for you and price it first.</p>
+      <p>Already paying for a Rust server somewhere else? I can set that one up instead.</p>
     </section>
 
-    <section class="split panels">
+    <section class="advice">
       <div>
         <h2>Wipe day</h2>
         <p>Rust updates and wipes on the first Thursday of every month. I'll update your server and put your plugins back.</p>
@@ -81,7 +73,7 @@
     <section id="mods">
       <h2>Rust plugins I can install</h2>
       <p>These run on the server. Nobody downloads anything.</p>
-      <ul class="mods txt">
+      <ul class="options">
         <li><b>GatherManager</b>You set how fast everyone gathers.</li>
         <li><b>StackSizeController</b>You carry bigger stacks.</li>
         <li><b>Kits</b>New players get a starter kit.</li>
@@ -97,7 +89,7 @@
     <section id="settings">
       <h2>Rust server settings</h2>
       <p>You choose the map and how often it wipes.</p>
-      <dl class="knobs">
+      <dl class="settings">
         <div><dt>Map size</dt><dd><i>1000</i><i>3000</i><i>4500</i><i>6000</i></dd></div>
         <div><dt>Seed</dt><dd><i>Random</i><i>Your own</i></dd></div>
         <div><dt>Gather rate</dt><dd><i>1x</i><i>2x</i><i>5x</i><i>10x</i></dd></div>
@@ -111,26 +103,28 @@
     <section id="servers" class="past">
       <img src="img/hearthcraft-800.webp" alt="The player-built town on HearthCraft" loading="lazy" width="800" height="450">
       <div><h2>Who runs the server?</h2>
-        <p>I'm stimmie. I ran <a href="https://old.hearthcraft.net">HearthCraft</a> for seven years. More than 40,000 players joined that Minecraft server.</p>
+        <p>I'm Stimmie. I ran <a href="https://old.hearthcraft.net">HearthCraft</a> from 2018 to 2025. More than 40,000 players joined that Minecraft server.</p>
         <a href="https://games.stimmie.dev/#servers">See my past work</a>
       </div>
     </section>
+    <section>
+      <h2>Tell me about your server</h2>
+      <p>How large is the map? Tell me how many players you expect on wipe day.</p>
+      <div class="links"><a href="https://m.me/stimmieuwu">Open Messenger</a></div>
+    </section>
   </main>
 
-  <footer class="end">
-    <div class="contact">
-      <div><h2>Tell me about your server</h2>
-        <p>How large is the map? Tell me how many players you expect on wipe day.</p>
-      </div>
-      <a class="button main" href="https://m.me/stimmieuwu">Open Messenger</a>
-    </div>
+  <footer class="signoff">
+    <a href="https://m.me/stimmieuwu">Message me on Messenger <span aria-hidden="true">↗</span></a>
+    <a href="#top" aria-label="Back to top"><span>Back to top</span> ↑</a>
+    <p>© 2026 <a href="https://stimmie.dev">Stimmie</a>. I’m not affiliated with the companies that make these games.</p>
     <nav aria-label="Footer">
-      <a class="signature" href="https://stimmie.dev"><img src="/img/stimmies.svg?v=postcard1" width="240" height="48" alt="Stimmie’s"><span>Game Servers</span></a>
-      <div><strong>Hosting</strong><a href="https://games.stimmie.dev/">All 15 games</a><a href="https://minecraft.stimmie.dev/">Minecraft</a><a href="https://games.stimmie.dev/#servers">Past work</a></div>
-      <div><strong>Profiles</strong><a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a><a href="https://github.com/smmariquit">GitHub</a></div>
-      <div><strong>Site</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://minecraft.stimmie.dev/review">Leave a review</a></div>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://minecraft.stimmie.dev/review">Leave a review</a>
+      <details>
+        <summary>Profiles</summary>
+        <a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a><a href="https://github.com/smmariquit">GitHub</a>
+      </details>
     </nav>
-    <small>Not affiliated with the companies that make these games.</small>
   </footer>
 </body>
 </html>

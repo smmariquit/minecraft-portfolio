@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://minecraft.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://games.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://terraria.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://valheim.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zomboid.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://rust.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://palworld.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://factorio.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://satisfactory.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://dontstarve.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://corekeeper.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://unturned.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://gmod.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://l4d2.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://vintagestory.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://hytale.stimmie.dev/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://minecraft.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://minecraft.stimmie.dev/freelance</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://minecraft.stimmie.dev/hearthcraft</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://games.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://terraria.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://valheim.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zomboid.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://rust.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://palworld.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://factorio.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://satisfactory.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dontstarve.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://corekeeper.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://unturned.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://gmod.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://l4d2.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://vintagestory.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://hytale.stimmie.dev/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

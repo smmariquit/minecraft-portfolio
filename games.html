@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,99 +17,112 @@
   <meta property="og:url" content="https://games.stimmie.dev/">
   <meta property="og:image" content="https://games.stimmie.dev/img/og/games.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#241710">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=lantern2">
-  <link rel="apple-touch-icon" href="img/icon-512.png?v=lantern2">
-  <link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#171417">
+  <link rel="icon" type="image/png" href="/img/kalachuchi-180.png">
+  <link rel="apple-touch-icon" href="/img/kalachuchi-180.png">
+  <link rel="preload" href="fonts/Agbalumo-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=lantern2">
-  <link rel="stylesheet" href="styles.css?v=postcard1">
+  <link rel="stylesheet" href="styles.css?v=flower27b">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "brand": {"@type": "Brand", "name": "Stimmie’s Game Servers"}, "name": "Game server hosting", "serviceType": "Game server hosting", "description": "Compare 15 games by monthly price and memory. I host in Singapore for groups in the Philippines. Pay by GCash or hire me to set up your own server.", "url": "https://games.stimmie.dev/", "image": "https://games.stimmie.dev/img/og/games.jpg", "areaServed": {"@type": "Country", "name": "Philippines"}, "provider": {"@type": "Person", "name": "Simonee Ezekiel Mariquit", "alternateName": "stimmie", "url": "https://stimmie.dev", "sameAs": ["https://github.com/smmariquit", "https://builtbybit.com/members/himitsu.141037/", "https://www.planetminecraft.com/member/keizizze/", "https://www.spigotmc.org/members/swagmc123.385974/"]}, "offers": [{"@type": "Offer", "name": "4 GB hosting", "description": "4 GB of memory and 10 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 750, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "8 GB hosting", "description": "8 GB of memory and 20 GB of storage", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "PHP", "unitText": "month"}}, {"@type": "Offer", "name": "Server setup", "description": "One-time setup", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "PHP"}}]}</script>
+  <link rel="preconnect" href="https://minecraft.stimmie.dev">
+  <script type="speculationrules">
+    {"prefetch":[{"where":{"href_matches":"https://minecraft.stimmie.dev/"},"eagerness":"moderate"}]}
+  </script>
+  <script type="module" src="/hearthcraft-gallery.js"></script>
 </head>
-<body class="games">
-  <header class="top">
-    <a href="/"><img src="/img/stimmies.svg?v=postcard1" width="240" height="48" alt="Stimmie’s Game Servers"></a>
+<body class="studio">
+  <header class="dock">
     <nav aria-label="Main">
+      <a href="#top" aria-label="Stimmie’s Game Servers, back to top"><img src="/img/kalachuchi-180.png" alt="" width="32" height="32"></a>
+      <a href="https://games.stimmie.dev/" aria-current="page">Games</a>
       <a href="https://minecraft.stimmie.dev/">Minecraft</a>
-      <a href="#price">Prices</a>
+      <a href="#plans">Prices</a>
       <a href="#servers">Past work</a>
-      <a class="main" href="https://m.me/stimmieuwu">Message me</a>
     </nav>
   </header>
 
   <main>
-    <div class="hero">
-      <div class="intro">
-        <h1>Game servers for your friend group</h1>
-        <p>Pick a game below. If you already have a world, tell me where you play now and how many friends are moving with you.</p>
-        <p class="rate">Hosting starts at <strong>₱750 a month</strong>.</p>
-        <div class="go">
-          <a class="button main" href="https://m.me/stimmieuwu">Get a quote</a>
-          <a class="button" href="#price">Browse games</a>
-        </div>
-      </div>
-      <div class="fan">
-        <img src="img/games/valheim-card.webp" alt="Valheim" width="460" height="215">
-        <img src="img/games/terraria-card.webp" alt="Terraria" width="460" height="215">
-        <img src="img/games/zomboid-card.webp" alt="Project Zomboid" width="460" height="215">
+    <div class="hello">
+      <h1>Hi! I’m <a href="https://minecraft.stimmie.dev/freelance">Stimmie</a>. I host game servers for you and your friends.</h1>
+      <p>You can bring your old world with you! I’ll move it over and keep it online even when you’re asleep.</p>
+      <p>I host in Singapore from <strong>₱750 a month</strong>. Setup on your own host starts at <strong>₱500</strong>. You can pay by GCash.</p>
+      <div>
+        <a href="https://m.me/stimmieuwu">Message me <span aria-hidden="true">↗</span></a>
+        <a href="#price">Browse games <span aria-hidden="true">↓</span></a>
       </div>
     </div>
 
-    <section id="price" class="band">
-      <h2>Game server hosting prices</h2>
-      <ul class="catalog">
-        <li><a href="https://minecraft.stimmie.dev/"><img src="img/games/minecraft-card.webp" alt="" width="460" height="215" loading="lazy"><b>Minecraft</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://terraria.stimmie.dev/"><img src="img/games/terraria-card.webp" alt="" width="460" height="215" loading="lazy"><b>Terraria</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://valheim.stimmie.dev/"><img src="img/games/valheim-card.webp" alt="" width="460" height="215" loading="lazy"><b>Valheim</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://factorio.stimmie.dev/"><img src="img/games/factorio-card.webp" alt="" width="460" height="215" loading="lazy"><b>Factorio</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://dontstarve.stimmie.dev/"><img src="img/games/dontstarve-card.webp" alt="" width="460" height="215" loading="lazy"><b>Don't Starve</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://corekeeper.stimmie.dev/"><img src="img/games/corekeeper-card.webp" alt="" width="460" height="215" loading="lazy"><b>Core Keeper</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://unturned.stimmie.dev/"><img src="img/games/unturned-card.webp" alt="" width="460" height="215" loading="lazy"><b>Unturned</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://gmod.stimmie.dev/"><img src="img/games/gmod-card.webp" alt="" width="460" height="215" loading="lazy"><b>Garry's Mod</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://l4d2.stimmie.dev/"><img src="img/games/l4d2-card.webp" alt="" width="460" height="215" loading="lazy"><b>Left 4 Dead 2</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://vintagestory.stimmie.dev/"><img src="img/games/vintagestory-card.webp" alt="" width="460" height="215" loading="lazy"><b>Vintage Story</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://hytale.stimmie.dev/"><img src="img/games/hytale-card.webp" alt="" width="460" height="215" loading="lazy"><b>Hytale</b><span>4 GB memory, <em>₱750</em> a month</span></a></li>
-        <li><a href="https://zomboid.stimmie.dev/"><img src="img/games/zomboid-card.webp" alt="" width="460" height="215" loading="lazy"><b>Zomboid</b><span>8 GB memory, <em>₱1,200</em> a month</span></a></li>
-        <li><a href="https://satisfactory.stimmie.dev/"><img src="img/games/satisfactory-card.webp" alt="" width="460" height="215" loading="lazy"><b>Satisfactory</b><span>8 GB memory, <em>₱1,200</em> a month</span></a></li>
-        <li><a href="https://rust.stimmie.dev/"><img src="img/games/rust-card.webp" alt="" width="460" height="215" loading="lazy"><b>Rust</b><span>12 GB or more, <em>Get a quote</em></span></a></li>
-        <li><a href="https://palworld.stimmie.dev/"><img src="img/games/palworld-card.webp" alt="" width="460" height="215" loading="lazy"><b>Palworld</b><span>16 GB memory, <em>Get a quote</em></span></a></li>
+    <section id="price">
+      <h2>Games I host</h2>
+      <ul class="catalog" aria-label="Games, server memory and monthly prices">
+        <li><a href="https://minecraft.stimmie.dev/"><img src="img/games/minecraft-card.webp" alt="" width="460" height="215" loading="lazy"><b>Minecraft</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://terraria.stimmie.dev/"><img src="img/games/terraria-card.webp" alt="" width="460" height="215" loading="lazy"><b>Terraria</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://valheim.stimmie.dev/"><img src="img/games/valheim-card.webp" alt="" width="460" height="215" loading="lazy"><b>Valheim</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://factorio.stimmie.dev/"><img src="img/games/factorio-card.webp" alt="" width="460" height="215" loading="lazy"><b>Factorio</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://dontstarve.stimmie.dev/"><img src="img/games/dontstarve-card.webp" alt="" width="460" height="215" loading="lazy"><b>Don't Starve</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://corekeeper.stimmie.dev/"><img src="img/games/corekeeper-card.webp" alt="" width="460" height="215" loading="lazy"><b>Core Keeper</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://unturned.stimmie.dev/"><img src="img/games/unturned-card.webp" alt="" width="460" height="215" loading="lazy"><b>Unturned</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://gmod.stimmie.dev/"><img src="img/games/gmod-card.webp" alt="" width="460" height="215" loading="lazy"><b>Garry's Mod</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://l4d2.stimmie.dev/"><img src="img/games/l4d2-card.webp" alt="" width="460" height="215" loading="lazy"><b>Left 4 Dead 2</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://vintagestory.stimmie.dev/"><img src="img/games/vintagestory-card.webp" alt="" width="460" height="215" loading="lazy"><b>Vintage Story</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://hytale.stimmie.dev/"><img src="img/games/hytale-card.webp" alt="" width="460" height="215" loading="lazy"><b>Hytale</b><span>4 GB <em>₱750 a month</em></span></a></li>
+        <li><a href="https://zomboid.stimmie.dev/"><img src="img/games/zomboid-card.webp" alt="" width="460" height="215" loading="lazy"><b>Zomboid</b><span>8 GB <em>₱1,200 a month</em></span></a></li>
+        <li><a href="https://satisfactory.stimmie.dev/"><img src="img/games/satisfactory-card.webp" alt="" width="460" height="215" loading="lazy"><b>Satisfactory</b><span>8 GB <em>₱1,200 a month</em></span></a></li>
+        <li><a href="https://rust.stimmie.dev/"><img src="img/games/rust-card.webp" alt="" width="460" height="215" loading="lazy"><b>Rust</b><span>12 GB+ <em>Get a quote</em></span></a></li>
+        <li><a href="https://palworld.stimmie.dev/"><img src="img/games/palworld-card.webp" alt="" width="460" height="215" loading="lazy"><b>Palworld</b><span>16 GB <em>Get a quote</em></span></a></li>
       </ul>
-      <div class="split">
-        <ul class="tickets">
-          <li class="tk"><div class="stub"><b>4 GB</b>memory</div><div class="what"><b>₱750 <small>a month</small></b><span>10 GB of storage</span></div></li>
-          <li class="tk"><div class="stub"><b>8 GB</b>memory</div><div class="what"><b>₱1,200 <small>a month</small></b><span>20 GB of storage</span></div></li>
-          <li class="tk own"><div class="stub"><b>Setup</b>one time</div><div class="what"><b>₱500 and up</b><span>I can work on your existing host.</span></div></li>
-        </ul>
-        <div>
-          <p>I keep your server online 24/7 in Singapore and back it up daily. You can pay by GCash.</p>
-          <p>If you're playing Rust or Palworld, I'll price a larger machine for your group before you pay.</p>
-        </div>
-      </div>
+    </section>
+
+    <section id="plans">
+      <h2>Game server hosting prices</h2>
+      <dl class="rates">
+        <div><dt>4 GB of memory</dt><dd>₱750 a month</dd><dd>10 GB of storage</dd></div>
+        <div><dt>8 GB of memory</dt><dd>₱1,200 a month</dd><dd>20 GB of storage</dd></div>
+        <div><dt>Setup</dt><dd>From ₱500</dd><dd>I can set up the server you already rent for a one-time fee.</dd></div>
+      </dl>
+      <p>I keep your server online 24/7 and back it up daily.</p>
+      <p>If you're playing Rust or Palworld, I'll price a larger machine for your group before you pay.</p>
     </section>
 
     <section class="case">
-      <div>
-        <h2>One server for Java and Bedrock</h2>
-        <a class="button main" href="https://minecraft.stimmie.dev/freelance">Read my buyer reviews</a>
-        <p>SleepyJayxx already had a host. I set up crossplay, player shops, land claims and five leaderboards.</p>
-        <a href="https://crib.stimmie.dev">Try crossplay on The Crib</a>
-      </div>
+      <h2>One server for Java and Bedrock</h2>
+      <p>SleepyJayxx already had a host. I set up crossplay, player shops, land claims and five leaderboards.</p>
       <blockquote><p>Great experience overall! The server was configured well, with everything set up, organized, and functioning as requested. The work was delivered a few hours after my initial inquiry, with attention to detail, professionalism, and efficiency. Communication was smooth throughout the whole process, and the final result exceeded my expectations. Definitely recommended for anyone looking for fast + quality Minecraft server configuration services. Would commission again!</p><footer>SleepyJayxx</footer></blockquote>
+      <div class="links">
+        <a href="https://crib.stimmie.dev">Try crossplay on The Crib</a>
+        <a href="https://minecraft.stimmie.dev/freelance#reviews">Read my buyer reviews</a>
+      </div>
     </section>
 
     <section id="servers">
-      <h2>I ran a Minecraft server for 7 years</h2>
-      <figure class="proof">
-        <img src="img/hearthcraft.webp" alt="HearthCraft from above, with a Ferris wheel, a big tent and a town full of player builds" width="1365" height="768" srcset="img/hearthcraft-800.webp 800w, img/hearthcraft.webp 1365w" sizes="(max-width: 74rem) 100vw, 74rem" loading="lazy">
-        <ul class="stamps">
-          <li><b>40,000+</b>players joined</li>
-          <li><b>1,196</b>orders in its store</li>
-        </ul>
-        <figcaption>This is HearthCraft. I opened it in October 2018.</figcaption>
-      </figure>
-      <div class="go">
-        <a class="button" href="https://old.hearthcraft.net">See the old site</a>
-        <a class="button" href="https://store.hearthcraft.net">See the old store</a>
+      <h2>HearthCraft</h2>
+      <p>I ran HearthCraft from October 2018 to April 2025. Over 40,000 players joined. The store received 1,196 orders.</p>
+      <div class="hc-gallery">
+        <div class="hc-photos">
+          <a href="/img/hearthcraft/115.webp"><img loading="lazy" src="/img/hearthcraft/115-thumb.webp" width="720" height="375" alt="A path through the trees on HearthCraft at sunset"></a>
+          <a href="/img/hearthcraft/129.webp"><img loading="lazy" src="/img/hearthcraft/129-thumb.webp" width="380" height="198" alt="Lanterns under pink blossoms"></a>
+          <a href="/img/hearthcraft/233.webp"><img loading="lazy" src="/img/hearthcraft/233-thumb.webp" width="380" height="214" alt="The finish line on an ice track"><span>12 photos</span></a>
+        </div>
+        <div class="hc-feedback">
+          <h3>From HearthCraft’s player reviews</h3>
+          <blockquote aria-live="polite">“the staff are always open to hear what the players have to say”</blockquote>
+          <div class="hc-byline">
+            <a href="https://discord.com/channels/503217977634848769/692915062242934844/814990656199983104" target="_blank" rel="noopener">Discord, 2021-02-27 ↗</a>
+            <div class="hc-controls" hidden>
+              <button type="button" aria-label="Previous player review">←</button>
+              <span>1 of 12</span>
+              <button type="button" aria-label="Next player review">→</button>
+            </div>
+          </div>
+        </div>
       </div>
+      <div class="links">
+        <a href="/hearthcraft">How we kept the same world for nearly six years</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Servers I’ve worked on</h2>
       <div class="row">
         <figure style="--r: 1.777">
           <img src="img/crib-pond.webp" alt="A lantern-lit pond under trees on The Crib, with a wooden hut and a village behind it" width="1100" height="619" loading="lazy">
@@ -133,20 +146,17 @@
     </section>
   </main>
 
-  <footer class="end">
-    <div class="contact">
-      <div><h2>Tell me about your group</h2>
-        <p>Which game are you playing, and how many people will be online at once?</p>
-      </div>
-      <a class="button main" href="https://m.me/stimmieuwu">Open Messenger</a>
-    </div>
+  <footer class="signoff">
+    <a href="https://m.me/stimmieuwu">Message me on Messenger <span aria-hidden="true">↗</span></a>
+    <a href="#top" aria-label="Back to top"><span>Back to top</span> ↑</a>
+    <p>© 2026 <a href="https://stimmie.dev">Stimmie</a>. I’m not affiliated with the companies that make these games.</p>
     <nav aria-label="Footer">
-      <a class="signature" href="https://stimmie.dev"><img src="/img/stimmies.svg?v=postcard1" width="240" height="48" alt="Stimmie’s"><span>Game Servers</span></a>
-      <div><strong>Hosting</strong><a href="https://games.stimmie.dev/">All 15 games</a><a href="https://minecraft.stimmie.dev/">Minecraft</a><a href="https://games.stimmie.dev/#servers">Past work</a></div>
-      <div><strong>Profiles</strong><a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a><a href="https://github.com/smmariquit">GitHub</a></div>
-      <div><strong>Site</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://minecraft.stimmie.dev/review">Leave a review</a></div>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://minecraft.stimmie.dev/review">Leave a review</a>
+      <details>
+        <summary>Profiles</summary>
+        <a href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a><a href="https://www.planetminecraft.com/member/keizizze/">Planet Minecraft</a><a href="https://www.spigotmc.org/members/swagmc123.385974/">SpigotMC</a><a href="https://github.com/smmariquit">GitHub</a>
+      </details>
     </nav>
-    <small>Not affiliated with the companies that make these games.</small>
   </footer>
 </body>
 </html>
