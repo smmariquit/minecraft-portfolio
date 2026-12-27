@@ -1,0 +1,135 @@
+package dev.stimmie.cribback;
+
+import com.earth2me.essentials.IEssentials;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/** "/back list" shows your last spots, "/back 3" hands one to Essentials' own /back. */
+public final class CribBack extends JavaPlugin implements Listener {
+    private static final Set<String> BACK = Set.of("back", "eback", "return", "ereturn");
+    private final Map<UUID, String> lastCommand = new HashMap<>();
+    private final Map<UUID, Long> lastCommandAt = new HashMap<>();
+    private File file;
+    private YamlConfiguration data;
+
+    @Override
+    public void onEnable() {
+        file = new File(getDataFolder(), "history.yml");
+        data = YamlConfiguration.loadConfiguration(file);
+        getServer().getPluginManager().registerEvents(this, this);
+        getServer().getScheduler().runTaskTimer(this, this::save, 20L * 300, 20L * 300);
+    }
+
+    @Override
+    public void onDisable() {
+        save();
+    }
+
+    private void save() {
+        try {
+            data.save(file);
+        } catch (IOException e) {
+            getLogger().warning("Couldn't save history: " + e.getMessage());
+        }
+    }
+
+    private void record(Player p, Location l, String reason) {
+        String entry = String.join(";", l.getWorld().getName(),
+                String.valueOf(l.getX()), String.valueOf(l.getY()), String.valueOf(l.getZ()),
+                String.valueOf(l.getYaw()), String.valueOf(l.getPitch()),
+                String.valueOf(System.currentTimeMillis()), reason);
+        String key = p.getUniqueId().toString();
+        data.set(key, History.push(data.getStringList(key), entry));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onTeleport(PlayerTeleportEvent e) {
+        var cause = e.getCause();
+        if (cause != PlayerTeleportEvent.TeleportCause.COMMAND && cause != PlayerTeleportEvent.TeleportCause.PLUGIN) return;
+        Location from = e.getFrom(), to = e.getTo();
+        if (from.getWorld().equals(to.getWorld()) && from.distanceSquared(to) < 16 * 16) return;
+        UUID id = e.getPlayer().getUniqueId();
+        boolean recent = System.currentTimeMillis() - lastCommandAt.getOrDefault(id, 0L) < 60_000;
+        record(e.getPlayer(), from, recent ? lastCommand.get(id) : "teleport");
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onDeath(PlayerDeathEvent e) {
+        record(e.getEntity(), e.getEntity().getLocation(), "died");
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onCommand(PlayerCommandPreprocessEvent e) {
+        String[] parts = e.getMessage().substring(1).trim().split("\\s+");
+        String name = parts[0].toLowerCase(Locale.ROOT);
+        name = name.substring(name.indexOf(':') + 1);
+        Player p = e.getPlayer();
+        if (!BACK.contains(name)) {
+            // only the name, never the arguments (/login and /register carry passwords)
+            lastCommand.put(p.getUniqueId(), name.replace(";", ""));
+            lastCommandAt.put(p.getUniqueId(), System.currentTimeMillis());
+            return;
+        }
+        lastCommand.put(p.getUniqueId(), "back");
+        lastCommandAt.put(p.getUniqueId(), System.currentTimeMillis());
+        if (parts.length != 2 || !parts[1].matches("list|[1-" + History.MAX + "]")) return;
+        if (!p.hasPermission("essentials.back")) return;
+        List<String> history = data.getStringList(p.getUniqueId().toString());
+        if (parts[1].equals("list")) {
+            e.setCancelled(true);
+            show(p, history);
+            return;
+        }
+        int i = Integer.parseInt(parts[1]) - 1;
+        String[] f = i < history.size() ? history.get(i).split(";") : null;
+        World world = f == null ? null : Bukkit.getWorld(f[0]);
+        if (world == null || (f[7].equals("died") && !p.hasPermission("essentials.back.ondeath"))) {
+            e.setCancelled(true);
+            p.sendMessage(Component.text("You can't go back to that one. Try /back list", NamedTextColor.RED));
+            return;
+        }
+        IEssentials ess = (IEssentials) getServer().getPluginManager().getPlugin("Essentials");
+        ess.getUser(p).setLastLocation(new Location(world, Double.parseDouble(f[1]), Double.parseDouble(f[2]),
+                Double.parseDouble(f[3]), Float.parseFloat(f[4]), Float.parseFloat(f[5])));
+        e.setMessage("/essentials:back");
+    }
+
+    private void show(Player p, List<String> history) {
+        if (history.isEmpty()) {
+            p.sendMessage(Component.text("No spots saved yet.", NamedTextColor.GRAY));
+            return;
+        }
+        for (int i = 0; i < history.size(); i++) {
+            String[] f = history.get(i).split(";");
+            long mins = (System.currentTimeMillis() - Long.parseLong(f[6])) / 60_000;
+            String why = f[7].equals("died") ? "died" : "/" + f[7];
+            p.sendMessage(Component.text((i + 1) + ". ", NamedTextColor.GOLD)
+                    .append(Component.text(why + "  " + f[0] + " " + Math.round(Double.parseDouble(f[1])) + " "
+                            + Math.round(Double.parseDouble(f[2])) + " " + Math.round(Double.parseDouble(f[3]))
+                            + "  " + mins + "m ago", NamedTextColor.WHITE))
+                    .clickEvent(ClickEvent.runCommand("/back " + (i + 1))));
+        }
+        p.sendMessage(Component.text("Click one or type /back 2", NamedTextColor.GRAY));
+    }
+}

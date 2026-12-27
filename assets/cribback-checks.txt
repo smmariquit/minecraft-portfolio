@@ -1,0 +1,30 @@
+CribBack 1.0.0 on Paper 1.21.11 build 127 with EssentialsX 2.22.0
+December 28, 2026 (Manila)
+
+PASS first entry
+PASS nearby death replaces the newest entry
+PASS exactly 16 blocks counts as distinct
+PASS worlds are independent
+PASS vertical distance counts
+PASS distance uses all three axes
+PASS rotation, time and reason do not affect distance
+PASS older nearby entries remain when the newest is far away
+PASS the caller retains an independent input list
+PASS five newest entries survive in order
+PASS replacement keeps the fifth entry
+11 history checks passed
+
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS plain back passes through
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS out of range passes through
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS missing entry blocked
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS no permission leaves command alone
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS short hops and pearls ignored
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS command teleport saved at 16 blocks, alias handled
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS origin and command name only
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS first row selects first spot
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS plugin teleport prepended
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS death recorded
+[04:40:21] [Server thread/INFO]: [CribBackProbe] PASS death permission required
+[04:40:22] [Server thread/INFO]: [CribBackProbe] PASS valid selection delegates to Essentials
+[04:40:22] [Server thread/INFO]: [CribBackProbe] PASS Essentials receives selected origin
+[04:40:22] [Server thread/INFO]: [CribBackProbe] 13 Paper checks passed

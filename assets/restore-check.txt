@@ -1,0 +1,26 @@
+Paper 1.21.11 build 127, local overworld restore
+December 28, 2026 (Manila)
+
+I used two isolated server folders. Run these commands only in a disposable test world.
+
+minecraft:forceload add 0 0
+minecraft:fill 0 260 0 2 260 2 minecraft:gold_block
+minecraft:setblock 1 261 1 minecraft:emerald_block
+minecraft:execute if block 1 261 1 minecraft:emerald_block run say RESTORE_SOURCE
+
+[04:40:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[04:40:22] [Server thread/INFO]: Changed the block at 1, 261, 1
+[04:40:22] [Server thread/INFO]: [Not Secure] [Server] RESTORE_SOURCE
+
+I stopped Paper and waited for it to exit. At 04:40:30 I archived the world folder as world.tar.gz.
+SHA-256  e1987eb571fc7977ad9c5d3f2758c23079a27d8e7302868d8446f2ec6fc5fa4c
+
+I extracted the archive into an empty server folder. All 16 file paths and SHA-256 hashes matched before startup.
+I started the second server and ran this command in its console.
+
+minecraft:execute if block 0 260 0 minecraft:gold_block if block 0 260 1 minecraft:gold_block if block 0 260 2 minecraft:gold_block if block 1 260 0 minecraft:gold_block if block 1 260 1 minecraft:gold_block if block 1 260 2 minecraft:gold_block if block 2 260 0 minecraft:gold_block if block 2 260 1 minecraft:gold_block if block 2 260 2 minecraft:gold_block if block 1 261 1 minecraft:emerald_block run say RESTORE_OK
+
+[04:40:53] [Server thread/INFO]: [Not Secure] [Server] RESTORE_OK
+
+The command prints RESTORE_OK only when all ten blocks match.
+This test didn't cover plugin data, other dimensions or a live host transfer.
