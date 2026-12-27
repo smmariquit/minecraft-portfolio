@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,182 +8,276 @@
   <link rel="canonical" href="https://minecraft.stimmie.dev/freelance">
   <meta property="og:title" content="Stimmie | Custom Minecraft plugins and server setup">
   <meta property="og:description" content="I write Java plugins for Paper. See how I made /back remember five locations and read my buyer reviews.">
-  <meta property="og:image" content="https://minecraft.stimmie.dev/img/og/stimmie.png?v=brush1">
-  <meta property="og:image:alt" content="Stimmie with a pink kalachuchi. I write Minecraft plugins and set up servers.">
+  <meta property="og:image" content="https://minecraft.stimmie.dev/img/og/stimmies/freelance.jpg">
+  <meta property="og:image:alt" content="Stimmie’s pink kalachuchi above the lanterns of The Crib.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://minecraft.stimmie.dev/freelance">
+  <meta property="og:site_name" content="Stimmie’s Game Servers">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#fffcf9">
-  <link rel="icon" href="/img/kalachuchi.webp">
+  <meta name="theme-color" content="#ffe1eb">
+  <link rel="icon" type="image/png" href="/img/kalachuchi-180.png">
+  <link rel="apple-touch-icon" href="/img/kalachuchi-180.png">
+  <link rel="preload" href="/fonts/Agbalumo-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css?v=lantern2">
   <link rel="stylesheet" href="/styles.css?v=shipbits1">
   <style>
-    @font-face { font-family: "Agbalumo"; src: url("/fonts/Agbalumo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Alegreya Sans"; src: url("/fonts/AlegreyaSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Alegreya Sans"; src: url("/fonts/AlegreyaSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
     body {
-      --color-bg: #fffcf9;
-      --color-bg-2: #fff2f3;
-      --color-ink: #381c2b;
-      --color-ink-2: #664853;
-      --color-hair: #ebd8d8;
-      --color-line: #dec4ca;
-      --color-accent: #ab2656;
-      --color-link: #97224e;
-      --font-body: "Alegreya Sans", sans-serif;
-      --font-display: "Agbalumo", var(--font-body);
-      --text-sm: 1.1rem;
-      --text-md: 1.25rem;
-      --text-lg: 1.45rem;
-      --gold: var(--color-link);
-      --copper: var(--color-line);
-      --color-on-paper: var(--color-bg);
-      --color-drop: transparent;
-      --gutter: max(5vw, (100vw - 68rem) / 2);
-      --radius: 1rem;
+      --color-bg: #fffaf8;
+      --color-ink: #261d25;
+      --color-ink-2: #655762;
+      --color-link: #9b214d;
+      --color-hair: #e4d6dc;
+      --column: min(37rem, 100% - 2.5rem);
+      background: linear-gradient(#ffe1eb, transparent 22rem) no-repeat, var(--color-bg);
+      color: var(--color-ink-2);
     }
-    .top { background: none; border: 0; }
-    .top > a { font: 400 1.55rem/1 var(--font-display); text-decoration: none; }
-    .top nav a { font-weight: 700; }
-    .top nav .main { border: 0; padding: 0; }
-    .top nav .main:hover { background: none; color: var(--color-link); text-decoration: underline; }
-    .identity { text-align: center; padding: clamp(1.5rem, 3vw, 3.5rem) var(--gutter) clamp(3.5rem, 6vw, 6rem); }
-    h1, h2 { text-transform: none; }
-    h1 { font: 700 clamp(1.75rem, 3vw, 2.55rem)/1.1 var(--font-body); }
-    h2 { font-size: clamp(2rem, 3.1vw, 2.65rem); line-height: 1.18; }
-    .name { width: min(100%, 44rem); margin: 0 auto; }
-    .identity p { text-wrap: balance; margin: 1rem auto 0; color: var(--color-ink-2); }
-    .go { align-items: center; gap: 1.5rem; font-weight: 700; padding: 0; }
-    .identity .go { justify-content: center; margin-top: 1.65rem; }
-    .button.main { color: white; border-radius: 2rem; font: 700 1.15rem/1 var(--font-body); text-transform: none; letter-spacing: 0; padding: 1rem 1.4rem; box-shadow: -3px 3px #75d6e2, 3px 3px #ff6878; }
-    .button.main:hover { background: var(--color-link); }
-    .past { border-top: 1px solid var(--color-hair); }
-    .past img { aspect-ratio: 4 / 3; object-fit: cover; }
-    .past code { color: var(--color-link); font-size: .92em; white-space: nowrap; }
-    .case blockquote { font-size: var(--text-lg); }
-    .case footer { color: var(--color-ink-2); font-size: var(--text-sm); }
-    details { border-bottom: 1px solid var(--color-line); padding-block: var(--space-md); }
-    summary { cursor: pointer; font-weight: 700; color: var(--color-link); }
-    details p { margin-top: var(--space-sm); }
-    .end { padding-block: 0; background: var(--color-bg-2) url("/img/kalachuchi.webp") no-repeat right max(-5.5rem, calc((100vw - 100rem) / 2)) bottom -3rem / 14rem; }
-    @media (max-width: 76rem) {
-      .end { background-size: 9rem; background-position: right -3rem bottom -3.5rem; padding-bottom: 3rem; }
+    .dock { top: 1.25rem; box-shadow: 0 6px 16px #48263525; }
+    .dock a { color: #fff6f9; }
+    .dock a:hover { color: white; }
+    .dock :focus-visible { outline-color: #ffaac1; }
+    .dock a[href="#work"] { --icon: url("/img/shipbits/work.svg"); }
+    .dock a[href="#reviews"] { --icon: url("/img/shipbits/chat.svg"); }
+    .dock a[href="#rates"] { --icon: url("/img/shipbits/tag.svg"); }
+    .dock a[href="#contact"] { --icon: url("/img/shipbits/send.svg"); }
+    .dock [href="#contact"]::before { filter: brightness(2.6); }
+    .content, .heading { width: var(--column); margin-inline: auto; }
+    .hello { padding: clamp(5.25rem, 12vh, 7rem) 0 3.15rem; }
+    h1, h2 { font: 650 1.3rem/1.35 var(--font-body); color: var(--color-ink); text-transform: none; letter-spacing: -.03em; }
+    .hello h1 { font-size: clamp(1.25rem, .98rem + 1vw, 1.5rem); font-weight: 520; text-wrap: pretty; }
+    .hello h1 a { background: #ffd4e2; color: #a31b50; }
+    .hello p { font-size: 1.2rem; line-height: 1.45; }
+    .actions, .heading, .step, .pill, .closing { display: flex; align-items: center; }
+    .actions { margin-top: 1.35rem; flex-wrap: wrap; gap: .75rem 1.25rem; font-size: 1rem; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    .hello .actions .pill, .pill { padding: .7rem 1.12rem; gap: .6rem; color: white; background: #221c21; font-weight: 580; text-decoration: none; border-radius: 2rem; }
+    .hello .actions .pill:hover, .pill:hover { background: #97204b; color: white; }
+    .copy { padding: .65rem 0; color: var(--color-ink); font-weight: 520; }
+    .copy:hover { color: var(--color-link); }
+    .copy img { display: inline-block; width: 1.2rem; vertical-align: -.23rem; margin-left: .25rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    section, footer { padding: 0; }
+    section[id], footer[id], .project[id] { scroll-margin-top: 6rem; }
+    .heading { justify-content: space-between; margin-bottom: .8rem; }
+    .step { gap: .5rem; margin: 0; }
+    .step button { display: grid; place-items: center; padding: 0 0 .15rem; width: 2.75rem; height: 2.75rem; font-size: 1.45rem; border: 1px solid var(--color-hair); border-radius: 50%; color: var(--color-ink); }
+    .step button:hover { background: #ffe1eb; }
+    .rail {
+      display: flex; gap: clamp(.75rem, 2vw, 1.75rem); overflow-x: auto;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+      padding: .35rem max(1.25rem, (100% - 37rem) / 2) 1rem;
     }
-    .contact { border: 0; padding-right: min(8vw, 6rem); }
-    .contact .go { margin: 0; }
-    @media (max-width: 52rem) { .contact { padding-right: 0; } }
-    @media (max-width: 40rem) {
-      .top > a { font-size: 1.14rem; }
-      .top nav a { font-size: clamp(.93rem, 4.2vw, 1.1rem); }
-      .identity .go { gap: 1rem; font-size: 1rem; }
-      .identity .button { padding-inline: 1rem; }
-      .past img { aspect-ratio: 16 / 9; }
+    .project { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
+    .project[inert] > :not(.scene), .project[inert] .demo { visibility: hidden; }
+    .scene { position: relative; border-radius: 1.3rem; overflow: hidden; background: #2b1e29; color: white; }
+    .scene > img { width: 100%; aspect-ratio: 1.76; object-fit: cover; }
+    .scene h3 {
+      position: absolute; inset: 0 0 auto; padding: 1.4rem 1.5rem 3rem;
+      background: linear-gradient(#130b16bd, transparent);
+      font: 400 clamp(2.2rem, 5vw, 3.2rem)/1.1 Agbalumo, var(--font-body); text-shadow: 0 2px 8px #12071470;
+    }
+    .project p { margin-top: 1rem; }
+    .project > a { display: inline-block; margin-top: .6rem; font-size: 1rem; font-weight: 600; }
+    .demo { position: absolute; inset: auto 1.3rem 1.2rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .demo button { min-height: 44px; font: 600 1rem/1.25 var(--font-body); border-radius: .85rem; padding: .55rem .85rem; background: #191219eb; color: #fff; }
+    .demo button:hover, .demo [aria-pressed=true] { background: #ffcedd; color: #391125; }
+    .demo button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+    .demo output { order: -1; flex-basis: 100%; font-size: 1rem; text-shadow: 0 2px 5px black; }
+    .demo output:empty { display: none; }
+    .demo output:not(:empty) { padding: .35rem .65rem; background: #191219ed; border-radius: .6rem; }
+    .content { margin-top: clamp(3rem, 7vw, 4.5rem); }
+    .content h2 { margin-bottom: 1.1rem; }
+    blockquote { padding: 0; margin: 1.35rem 0; color: var(--color-ink); background: none; box-shadow: none; rotate: none; }
+    blockquote a, .content > a { font-size: 1rem; }
+    blockquote p { margin-bottom: .15rem; font-size: 1.2rem; }
+    details { border-bottom: 1px solid var(--color-hair); padding-block: .95rem; }
+    summary { cursor: pointer; font-weight: 580; color: var(--color-ink); }
+    details p { margin: .8rem 0 .2rem; }
+    .closing { justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 3rem 0 0; padding: 1.25rem 0 3.5rem; border-top: 1px solid var(--color-hair); font-size: 1rem; }
+    .closing a { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-ink); text-decoration: none; }
+    .closing a:hover { text-decoration: underline; }
+    @media (max-width: 35rem) {
+      .dock a::before { display: none; }
+      .hello .actions { gap: .2rem .95rem; }
+      .hello .actions .pill { padding-inline: .9rem; }
+      .copy img { display: none; }
+      .hello { padding-bottom: 2.25rem; }
+      .hello p { font-size: 1.1rem; }
+      .actions { gap: .4rem .9rem; }
+      .scene > img { aspect-ratio: 1.12; }
+      .scene h3 { padding: 1rem 1rem 2rem; }
+      .demo { inset: auto .8rem .8rem; }
+      .demo button { font-size: .95rem; padding-inline: .65rem; }
     }
   </style>
+  <noscript><style>
+    .rail { display: grid; gap: 2.5rem; }
+  </style></noscript>
 </head>
 <body>
-  <header class="top">
-    <a href="https://stimmie.dev/">stimmie.dev</a>
+  <header class="dock">
     <nav aria-label="Main">
+      <a href="#top" aria-label="Stimmie, back to top"><img src="/img/kalachuchi-180.png" alt="" width="32" height="32"></a>
       <a href="#work">Work</a>
       <a href="#reviews">Reviews</a>
       <a href="#rates">Rates</a>
       <a href="#contact">Contact</a>
-      <a class="main" href="/">Hosting</a>
     </nav>
   </header>
   <main>
-    <div class="identity">
-      <h1><img class="name" src="/img/stimmie-wordmark.webp?v=brush1" width="1440" height="712" alt="Stimmie" fetchpriority="high">
-        I write Minecraft plugins and set up servers.</h1>
-      <p>I write Java plugins for Paper and configure servers on your existing host.</p>
-      <div class="go">
-        <a class="button main" href="https://builtbybit.com/members/himitsu.141037/">Find me on BuiltByBit</a>
-        <a href="#reviews">Read buyer reviews</a>
+    <div class="hello">
+      <h1>Hi! I’m <a href="https://stimmie.dev/">Stimmie</a>, a Minecraft plugin developer from the Philippines.</h1>
+      <p>I write <strong>Java plugins for Paper</strong> and set up servers on your host. I can also help your friends on Bedrock join your Java world.</p>
+      <div class="actions">
+        <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
+        <button class="copy" type="button" hidden>Copy Discord <img src="/img/shipbits/clipboard.svg" width="20" height="20" alt=""></button>
+        <span class="visually-hidden" role="status"></span>
       </div>
     </div>
-    <section class="past" id="work">
-      <figure>
-        <img src="/img/crib-pond.webp" alt="A lantern-lit path beside the pond on The Crib" width="1100" height="619" loading="lazy">
-        <figcaption>I wrote this plugin for <a href="https://crib.stimmie.dev">The Crib</a>, my Paper server.</figcaption>
-      </figure>
-      <div>
-        <h2>How do you get back to the cave?</h2>
-        <p>You leave a cave to visit a shop, then teleport home. Now <code>/back</code> takes you to the shop. You wanted the cave.</p>
-        <p>I wrote a Java plugin that saves up to five locations for EssentialsX. Players can see them with <code>/back list</code> and click one. In this case, <code>/back 2</code> takes you to the cave.</p>
+    <section id="work" aria-labelledby="work-title">
+      <div class="heading">
+        <h2 id="work-title">Selected work</h2>
+        <div class="step" hidden>
+          <button aria-label="Previous project" type="button">←</button>
+          <button aria-label="Next project" type="button">→</button>
+        </div>
+      </div>
+      <span class="visually-hidden" id="project-name" role="status"></span>
+      <div class="rail" role="region" aria-label="Minecraft projects" tabindex="0">
+        <article class="project" id="hearthcraft">
+          <div class="scene">
+            <img src="/img/hearthcraft/161.webp" alt="The sun setting behind a tower on HearthCraft">
+            <h3>HearthCraft</h3>
+          </div>
+          <p>I ran HearthCraft from 2018 to 2025. We reset the mining worlds separately and kept the same main world for nearly six years.</p>
+          <a href="/hearthcraft#gallery">See the world and read player reviews ↗</a>
+        </article>
+        <article class="project" id="crib">
+          <div class="scene">
+            <img src="/img/crib-pond.webp" alt="Lanterns light the pond on The Crib" fetchpriority="high">
+            <h3>The Crib</h3>
+            <div class="demo" role="group" aria-label="Try the teleport history example" hidden>
+              <button type="button" aria-pressed="false">/back 1</button>
+              <button type="button" aria-pressed="false">/back 2</button>
+              <output></output>
+            </div>
+          </div>
+          <p>You teleported from a cave to a shop, then home. How do you get back to the cave?</p>
+          <p>I wrote an EssentialsX add-on for <a href="https://crib.stimmie.dev/">The Crib</a> that saves up to five locations. <code>/back list</code> lets you pick one.</p>
+          <noscript><p>Here, <code>/back 1</code> takes you to the shop and <code>/back 2</code> takes you to the cave.</p></noscript>
+          <a href="https://builtbybit.com/threads/746407/">See my Paper plugin listing ↗</a>
+        </article>
+        <article class="project" id="what-if">
+          <div class="scene">
+            <img src="/img/what-if.webp" alt="Player-built lettering above the What-If Server landscape">
+            <h3>What-If Server</h3>
+          </div>
+          <p>223 people from my university batch played on this server. That’s a giant Kuromi they built in the sky.</p>
+          <a href="/img/what-if.webp">Open the full screenshot ↗</a>
+        </article>
       </div>
     </section>
-    <section class="case">
-      <div>
-        <h2>Plugin fixes</h2>
-        <p>If a rank can’t use a command or Bedrock players can’t join, send me the error you see. I’ll check whether a settings change can fix it.</p>
-      </div>
+    <section class="content" id="reviews">
+      <h2>Buyer reviews</h2>
       <blockquote>
-        <p>“The work was delivered a few hours after my initial inquiry, with attention to detail, professionalism, and efficiency.”</p>
-        <footer>SleepyJayxx, crossplay setup<br><a href="/#sierra">Read the full review</a></footer>
-      </blockquote>
-    </section>
-    <section class="band split" id="reviews">
-      <div>
-        <h2>Buyer reviews</h2>
-        <p>You’ll find me on BuiltByBit as <a href="https://builtbybit.com/members/himitsu.141037/">himitsu</a>. My first buyer review dates back to November 2020.</p>
-        <p><a href="https://builtbybit.com/feedback/141037">Read all four buyer reviews on BuiltByBit</a></p>
-      </div>
-      <div>
-        <p><a href="https://builtbybit.com/feedback/feedback/160885/view">Plugin configuration, November 2020</a></p>
-        <p>“Kind, swift, professional and very informative”</p>
-        <p><a href="https://builtbybit.com/feedback/feedback/162619/view">Server setup, February 2021</a></p>
         <p>“He was straightforward and super easy to work with.”</p>
-      </div>
+        <a href="https://builtbybit.com/feedback/feedback/162619/view">Server setup on BuiltByBit, February 2021 ↗</a>
+      </blockquote>
+      <blockquote>
+        <p>“Kind, swift, professional and very informative”</p>
+        <a href="https://builtbybit.com/feedback/feedback/160885/view">Plugin configuration on BuiltByBit, November 2020 ↗</a>
+      </blockquote>
+      <blockquote>
+        <p>“The server was configured well, with everything set up, organized, and functioning as requested.”</p>
+        <a href="/#sierra">Java and Bedrock setup for SleepyJayxx ↗</a>
+      </blockquote>
+      <a href="https://builtbybit.com/feedback/141037">Read all four BuiltByBit buyer reviews ↗</a>
     </section>
-    <section class="past" id="hearthcraft">
-      <figure>
-        <a href="/hearthcraft#gallery"><img src="/img/hearthcraft/233.webp" alt="The checkered finish line on HearthCraft’s ice track" width="1600" height="900" loading="lazy"></a>
-        <figcaption>A player shared this photo in HearthCraft’s Discord in March 2025.</figcaption>
-      </figure>
-      <div>
-        <h2>Running HearthCraft</h2>
-        <p>I opened HearthCraft in 2018. We kept the same main world for nearly six years. Players could mine in separate worlds that we reset without touching their homes.</p>
-        <a href="/hearthcraft#gallery">See the builds and read player reviews</a>
-      </div>
-    </section>
-    <section class="split" id="rates">
-      <div>
-        <h2>Rates</h2>
-        <p>I quote custom plugins separately. Send me your Paper version, the plugins you use and what the player should be able to do. Include your deadline if you have one.</p>
-        <p><a href="/#prices">Compare my Singapore hosting plans</a></p>
-      </div>
-      <div>
-        <details open>
-          <summary>What goes into a plugin quote?</summary>
-          <p>I’ll check what I need to build and test. Let me know if you need the source code or support after launch.</p>
-        </details>
-        <details>
-          <summary>How much does a new server cost?</summary>
-          <p>A basic setup on your host costs ₱500. I charge ₱1,500 for shops, land claims, ranks and leaderboards. You pay your host separately.</p>
-        </details>
-        <details>
-          <summary>Can you fix just one plugin?</summary>
-          <p>Yes. Tell me which plugin you use and what changed. I’ll quote just that fix.</p>
-        </details>
-        <details>
-          <summary>Can we move our world to another host?</summary>
-          <p>Tell me where you host it now and whether you can download a backup. I’ll check what we can transfer before you pay for a new plan.</p>
-        </details>
-      </div>
+    <section class="content" id="rates">
+      <h2>Rates in USD</h2>
+      <p>I quote custom plugins separately. Send me your Paper version and an example of what you want players to do.</p>
+      <details>
+        <summary>I’ll install your server panel for $25.</summary>
+        <p>You can choose Pterodactyl or Pelican. I’ll configure your firewall and schedule a backup.</p>
+      </details>
+      <details>
+        <summary>Panel setup with a test restore costs $90.</summary>
+        <p>I’ll add off-site backups and restore a copy of your world. You’ll get the test results and instructions to do it yourself.</p>
+      </details>
+      <details>
+        <summary>I’ll move your server to a new host for $180.</summary>
+        <p>You’ll get the panel setup, a test restore and 30 days of fixes. <a href="https://builtbybit.com/threads/745082/">Compare the three packages on BuiltByBit.</a></p>
+      </details>
+      <details>
+        <summary>Can you fix just one plugin?</summary>
+        <p>Yes. Send me the error and tell me what changed. I’ll check whether a setting can fix it before I quote any code.</p>
+      </details>
+      <details>
+        <summary>Can my Bedrock friends join my Java server?</summary>
+        <p>I can <a href="https://builtbybit.com/threads/681591/">set up crossplay</a> on your host. Tell me which devices they play on. If you use a modpack, include its name.</p>
+      </details>
     </section>
   </main>
-  <footer class="end" id="contact">
-    <div class="contact">
-      <div>
-        <h2>Tell me about your server.</h2>
-        <p>What would you like your players to be able to do? If something’s broken, a screenshot of the error helps. Please don’t send passwords.</p>
-        <p>You can also add <strong>stimmieuwu</strong> on Discord.</p>
-      </div>
-      <div class="go">
-        <a class="button main" href="https://builtbybit.com/members/himitsu.141037/">BuiltByBit</a>
-        <a href="https://m.me/61598280233444">Open Messenger</a>
-      </div>
+  <footer class="content" id="contact">
+    <h2>What’s happening on your server?</h2>
+    <p>You’ll find me on BuiltByBit as <a href="https://builtbybit.com/members/himitsu.141037/">himitsu</a>. My Discord is <strong id="handle">stimmieuwu</strong>. Please don’t send passwords.</p>
+    <div class="actions">
+      <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
+      <a href="https://m.me/61598280233444">Messenger ↗</a>
+    </div>
+    <div class="closing">
+      <a href="/"><img src="/img/kalachuchi-180.png" alt="" width="30" height="30">Stimmie’s Game Servers</a>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+  <script>
+    const rail = document.querySelector('.rail');
+    const projects = [...rail.children];
+    const steps = document.querySelector('.step');
+    const distance = () => projects[1].offsetLeft - projects[0].offsetLeft;
+    const initial = projects.indexOf(document.getElementById(location.hash.slice(1)));
+    rail.scrollLeft = (initial < 0 ? 1 : initial) * distance();
+    const currentIndex = () => Math.max(0, Math.min(projects.length - 1, Math.round(rail.scrollLeft / distance())));
+    function showCurrent() {
+      const current = currentIndex();
+      projects.forEach((project, i) => { project.inert = i !== current; });
+      document.getElementById('project-name').textContent = projects[current].querySelector('h3').textContent;
+    }
+    showCurrent();
+    rail.addEventListener('onscrollend' in rail ? 'scrollend' : 'scroll', showCurrent);
+    steps.hidden = false;
+    steps.querySelectorAll('button').forEach((button, index) => {
+      button.onclick = () => {
+        const next = (currentIndex() + (index ? 1 : -1) + projects.length) % projects.length;
+        rail.scrollTo({ left: next * distance(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      };
+    });
+
+    const demo = document.querySelector('.demo');
+    demo.hidden = false;
+    demo.querySelectorAll('button').forEach((button, index, choices) => {
+      button.onclick = () => {
+        choices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
+        demo.querySelector('output').textContent = index ? 'You’re back in the cave.' : 'You’re back at the shop.';
+      };
+    });
+
+    const copy = document.querySelector('.copy');
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.onclick = async () => {
+        const handle = document.getElementById('handle').textContent;
+        try {
+          await navigator.clipboard.writeText(handle);
+          copy.textContent = 'Copied!';
+          copy.nextElementSibling.textContent = 'Copied ' + handle;
+        } catch {
+          copy.textContent = handle;
+          copy.nextElementSibling.textContent = 'My Discord is ' + handle;
+        }
+      };
+    }
+  </script>
 </body>
 </html>
