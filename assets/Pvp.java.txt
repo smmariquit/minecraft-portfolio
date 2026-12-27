@@ -1,0 +1,93 @@
+package dev.stimmie.crib;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.*;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/** HearthCraft's /pvp: off by default, both players must have it on, resets on rejoin. */
+final class Pvp implements CommandExecutor, Listener {
+    private static final Set<PotionEffectType> HARMFUL = Set.of(
+            PotionEffectType.INSTANT_DAMAGE, PotionEffectType.POISON,
+            PotionEffectType.WEAKNESS, PotionEffectType.SLOWNESS);
+    private final Set<UUID> on = new HashSet<>();
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        String arg = args.length == 0 ? "toggle" : args[0].toLowerCase();
+        if (!List.of("on", "off", "toggle", "status").contains(arg)) {
+            Player other = Bukkit.getPlayerExact(args[0]);
+            if (other == null) say(sender, "/pvp on, off, status or a player's name", NamedTextColor.RED);
+            else say(sender, other.getName() + " has PvP " + state(other), NamedTextColor.GRAY);
+            return true;
+        }
+        if (!(sender instanceof Player p)) return true;
+        UUID id = p.getUniqueId();
+        if (arg.equals("on") || (arg.equals("toggle") && !on.contains(id))) on.add(id);
+        else if (!arg.equals("status")) on.remove(id);
+        say(p, "Your PvP is " + state(p), on.contains(id) ? NamedTextColor.RED : NamedTextColor.GREEN);
+        return true;
+    }
+
+    // LOWEST so mcMMO skills and others see the hit as already cancelled
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onHit(EntityDamageByEntityEvent e) {
+        if (!(e.getEntity() instanceof Player victim)) return;
+        Player attacker = source(e.getDamager());
+        // WorldGuard already rules the spawn world: PvP only inside its arena
+        if (attacker == null || victim.getWorld().getName().equals("spawn") || allowed(attacker, victim)) return;
+        e.setCancelled(true);
+        attacker.sendActionBar(Component.text(
+                on.contains(attacker.getUniqueId()) ? victim.getName() + " has PvP off" : "Your PvP is off. /pvp on",
+                NamedTextColor.RED));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onSplash(PotionSplashEvent e) {
+        if (!(e.getPotion().getShooter() instanceof Player attacker)) return;
+        if (e.getPotion().getEffects().stream().noneMatch(f -> HARMFUL.contains(f.getType()))) return;
+        for (LivingEntity hit : e.getAffectedEntities())
+            if (hit instanceof Player victim && !victim.getWorld().getName().equals("spawn") && !allowed(attacker, victim)) e.setIntensity(hit, 0);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent e) {
+        on.remove(e.getPlayer().getUniqueId());
+    }
+
+    private boolean allowed(Player a, Player b) {
+        return a.equals(b) || (on.contains(a.getUniqueId()) && on.contains(b.getUniqueId()));
+    }
+
+    static Player source(Entity damager) {
+        Object s = damager instanceof Projectile pr ? pr.getShooter()
+                : damager instanceof Tameable t ? t.getOwner()
+                : damager instanceof TNTPrimed tnt ? tnt.getSource()
+                : damager instanceof AreaEffectCloud c ? c.getSource()
+                : damager;
+        return s instanceof Player p ? p : null;
+    }
+
+    private String state(Player p) {
+        return on.contains(p.getUniqueId()) ? "on" : "off";
+    }
+
+    private static void say(CommandSender to, String text, NamedTextColor color) {
+        to.sendMessage(Component.text(text, color));
+    }
+}

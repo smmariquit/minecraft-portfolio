@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stimmie | Minecraft Plugin Developer and Server Setup</title>
-  <meta name="description" content="I write custom Java plugins for Paper and set up Minecraft servers. See a command I built and read buyer reviews.">
+  <meta name="description" content="I write custom Java plugins for Paper and set up Minecraft servers. Read my PvP code and see what server owners say.">
   <link rel="canonical" href="https://minecraft.stimmie.dev/freelance">
   <meta property="og:title" content="Stimmie | Custom Minecraft plugins and server setup">
-  <meta property="og:description" content="I write Java plugins for Paper. See how I made /back remember five locations and read my buyer reviews.">
+  <meta property="og:description" content="I write and fix Paper plugins. Read the Java behind my PvP toggle and see what server owners say.">
   <meta property="og:image" content="https://minecraft.stimmie.dev/img/og/stimmies/freelance.jpg">
   <meta property="og:image:alt" content="Stimmie’s pink kalachuchi above the lanterns of The Crib.">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,6 @@
       --color-ink-2: #655762;
       --color-link: #9b214d;
       --color-hair: #e4d6dc;
-      --column: min(37rem, 100% - 2.5rem);
       background: linear-gradient(#ffe1eb, transparent 22rem) no-repeat, var(--color-bg);
       color: var(--color-ink-2);
     }
@@ -42,178 +41,131 @@
     .dock a[href="#rates"] { --icon: url("/img/shipbits/tag.svg"); }
     .dock a[href="#contact"] { --icon: url("/img/shipbits/send.svg"); }
     .dock [href="#contact"]::before { filter: brightness(2.6); }
-    .content, .heading { width: var(--column); margin-inline: auto; }
-    .hello { padding: clamp(5.25rem, 12vh, 7rem) 0 3.15rem; }
-    h1, h2 { font: 650 1.3rem/1.35 var(--font-body); color: var(--color-ink); text-transform: none; letter-spacing: -.03em; }
-    .hello h1 { font-size: clamp(1.25rem, .98rem + 1vw, 1.5rem); font-weight: 520; text-wrap: pretty; }
-    .hello h1 a { background: #ffd4e2; color: #a31b50; }
-    .hello p { font-size: 1.2rem; line-height: 1.45; }
-    .actions, .heading, .step, .pill, .closing { display: flex; align-items: center; }
-    .actions { margin-top: 1.35rem; flex-wrap: wrap; gap: .75rem 1.25rem; font-size: 1rem; }
-    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-    .hello .actions .pill, .pill { padding: .7rem 1.12rem; gap: .6rem; color: white; background: #221c21; font-weight: 580; text-decoration: none; border-radius: 2rem; }
-    .hello .actions .pill:hover, .pill:hover { background: #97204b; color: white; }
-    .copy { padding: .65rem 0; color: var(--color-ink); font-weight: 520; }
-    .copy:hover { color: var(--color-link); }
-    .copy img { display: inline-block; width: 1.2rem; vertical-align: -.23rem; margin-left: .25rem; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    main, footer { width: min(51rem, 100% - 2.5rem); margin-inline: auto; }
+    h1, h2, h3 { color: var(--color-ink); text-transform: none; letter-spacing: -.035em; }
+    h1 { font: 650 clamp(2rem, 5vw, 3.45rem)/1.15 var(--font-body); }
+    h1 a { position: relative; font: 400 1.1em/1.1 Agbalumo, var(--font-body); color: var(--color-link); text-decoration: none; }
+    h1 a::before { content: ""; position: absolute; bottom: 73%; left: 40%; width: .92em; height: .92em; background: url("/img/kalachuchi-180.png") center / contain no-repeat; }
+    h2 { font: 650 clamp(1.55rem, 4vw, 2rem)/1.2 var(--font-body); }
+    h3 { font-size: 1.26rem; }
     section, footer { padding: 0; }
-    section[id], footer[id], details[id] { scroll-margin-top: 6rem; }
-    #source { scroll-margin-top: 9rem; }
-    .project[id] { scroll-margin-top: 10rem; }
-    .heading { justify-content: space-between; margin-bottom: .8rem; }
-    .step { gap: .5rem; margin: 0; }
-    .step button { display: grid; place-items: center; padding: 0 0 .15rem; width: 2.75rem; height: 2.75rem; font-size: 1.45rem; border: 1px solid var(--color-hair); border-radius: 50%; color: var(--color-ink); }
-    .step button:hover { background: #ffe1eb; }
-    .rail {
-      display: flex; gap: clamp(.75rem, 2vw, 1.75rem); overflow-x: auto;
-      scroll-snap-type: x mandatory; scrollbar-width: none;
-      padding: .35rem max(1.25rem, (100% - 37rem) / 2) 1rem;
-    }
-    .project { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
-    .project[inert] > :not(.scene), .project[inert] .demo { visibility: hidden; }
-    .scene { position: relative; border-radius: 1.3rem; overflow: hidden; background: #2b1e29; color: white; }
-    .scene > img { width: 100%; aspect-ratio: 1.76; object-fit: cover; }
-    .scene h3 {
-      position: absolute; inset: 0 0 auto; padding: 1.4rem 1.5rem 3rem;
-      background: linear-gradient(#130b16bd, transparent);
-      font: 400 clamp(2.2rem, 5vw, 3.2rem)/1.1 Agbalumo, var(--font-body); text-shadow: 0 2px 8px #12071470;
-    }
-    .project p { margin-top: 1rem; }
-    .project > a { display: inline-block; margin-top: .6rem; font-size: 1rem; font-weight: 600; }
-    .demo { position: absolute; inset: auto 1.3rem 1.2rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
-    .demo button { min-height: 44px; font: 600 1rem/1.25 var(--font-body); border-radius: .85rem; padding: .55rem .85rem; background: #191219eb; color: #fff; }
-    .demo button:hover, .demo [aria-pressed=true] { background: #ffcedd; color: #391125; }
-    .demo button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
-    .demo output { order: -1; flex-basis: 100%; font-size: 1rem; text-shadow: 0 2px 5px black; }
-    .demo output:empty { display: none; }
-    .demo output:not(:empty) { padding: .35rem .65rem; background: #191219ed; border-radius: .6rem; }
-    .content { margin-top: clamp(3rem, 7vw, 4.5rem); }
-    .content h2 { margin-bottom: 1.1rem; }
-    blockquote { padding: 0; margin: 1.35rem 0; color: var(--color-ink); background: none; box-shadow: none; rotate: none; }
+    [id] { scroll-margin-top: 7rem; }
+    .intro { display: grid; grid-template-columns: 1fr 31%; gap: 2rem; align-items: center; padding-block: 4.25rem 2.75rem; }
+    .intro p { margin-top: 1rem; }
+    .intro .offer { font-size: clamp(1.2rem, 2.5vw, 1.42rem); line-height: 1.35; color: var(--color-ink); font-weight: 550; }
+    .portrait { align-self: end; }
+    .portrait img { width: 100%; }
+    .actions, .closing { display: flex; align-items: center; gap: .75rem 1.35rem; flex-wrap: wrap; font-size: 1rem; }
+    .actions { margin-top: 1.4rem; }
+    .pill, .copy { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; font: 600 1rem/1.3 var(--font-body); }
+    .pill { border-radius: 2rem; padding: .7rem 1.1rem; text-decoration: none; color: white; background: #221c21; }
+    .pill:hover { background: #97204b; color: white; }
+    .copy { color: var(--color-ink); cursor: pointer; padding: 0; border: 0; background: none; }
+    .copy:hover { color: var(--color-link); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .content { margin-top: 3.5rem; }
+    .content > h2 { margin-bottom: 1.2rem; }
+    #crib { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 2rem; padding: 1.8rem 0; border-block: 1px solid var(--color-hair); }
+    #crib img { width: 100%; aspect-ratio: 1.35; object-fit: cover; border-radius: .75rem; }
+    #crib p { margin: .8rem 0; }
+    code { font-size: .91em; color: var(--color-ink); }
+    #source a, .project a { font-weight: 600; }
+    details { border-bottom: 1px solid var(--color-hair); }
+    summary { display: flex; align-items: baseline; gap: .8rem; padding-block: 1rem; cursor: pointer; font-weight: 570; color: var(--color-ink); list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--color-link); font-size: 1.2rem; }
+    details[open] summary::after { content: "−"; }
+    summary:hover { color: var(--color-link); }
+    summary span { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    details p:last-child { padding-bottom: 1.25rem; }
+    blockquote { padding: 0; margin: 1.55rem 0; color: var(--color-ink); background: none; box-shadow: none; rotate: none; }
     blockquote a, .content > a { font-size: 1rem; }
-    blockquote p { margin-bottom: .15rem; font-size: 1.2rem; }
-    details { border-bottom: 1px solid var(--color-hair); padding-block: .95rem; }
-    summary { cursor: pointer; font-weight: 580; color: var(--color-ink); }
-    details p { margin: .8rem 0 .2rem; }
-    .closing { justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 3rem 0 0; padding: 1.25rem 0 3.5rem; border-top: 1px solid var(--color-hair); font-size: 1rem; }
-    .closing a { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-ink); text-decoration: none; }
+    blockquote p { margin-bottom: .2rem; font-size: 1.25rem; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+    .project img { border-radius: .75rem; width: 100%; aspect-ratio: 1.75; object-fit: cover; margin-bottom: .8rem; }
+    .project p { margin: .35rem 0; }
+    .project { font-size: 1rem; }
+    .project a { display: inline-block; padding-block: .35rem; }
+    .project a + a { margin-left: .75rem; }
+    .closing { justify-content: space-between; margin: 3rem 0 0; padding: 1.25rem 0 3.5rem; border-top: 1px solid var(--color-hair); }
+    .closing a { display: inline-flex; gap: .5rem; align-items: center; text-decoration: none; color: var(--color-ink); }
     .closing a:hover { text-decoration: underline; }
-    @media (max-width: 35rem) {
-      .dock a::before { display: none; }
-      .hello .actions { gap: .2rem .95rem; }
-      .hello .actions .pill { padding-inline: .9rem; }
-      .copy img { display: none; }
-      .hello { padding-bottom: 2.25rem; }
-      .hello p { font-size: 1.1rem; }
-      .actions { gap: .4rem .9rem; }
-      .scene > img { aspect-ratio: 1.12; }
-      .scene h3 { padding: 1rem 1rem 2rem; }
-      .demo { inset: auto .8rem .8rem; }
-      .demo button { font-size: .95rem; padding-inline: .65rem; }
+    @media (max-width: 44rem) {
+      .intro { display: block; position: relative; padding-block: 3.75rem 1.7rem; }
+      .portrait { position: absolute; right: 0; top: 1.25rem; width: 4.8rem; height: 5rem; overflow: hidden; }
+      .intro h1 { font-size: clamp(1.48rem, 6.85vw, 2.15rem); }
+      .intro .offer { margin-top: 1.55rem; }
+      #crib { grid-template-columns: 1fr; gap: 1.2rem; }
+      #crib img { aspect-ratio: 2.1; }
+      .actions { gap: .25rem 1rem; }
+      .copy, .pill { font-size: .94rem; }
+      .pill { padding-inline: .9rem; }
+      .content { margin-top: 2.5rem; }
+      .projects { grid-template-columns: 1fr; }
+      summary { gap: .5rem; }
+      summary span { font-size: .95rem; }
     }
+    @media (max-width: 35rem) { .dock a::before { display: none; } }
   </style>
-  <noscript><style>
-    .rail { display: grid; gap: 2.5rem; }
-  </style></noscript>
 </head>
 <body>
   <header class="dock">
     <nav aria-label="Main">
       <a href="#top" aria-label="Stimmie, back to top"><img src="/img/kalachuchi-180.png" alt="" width="32" height="32"></a>
       <a href="#work">Work</a>
-      <a href="#reviews">Reviews</a>
       <a href="#rates">Rates</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
   <main>
-    <div class="hello">
-      <h1>Hi! I’m <a href="https://stimmie.dev/">Stimmie</a>, a Minecraft plugin developer from the Philippines.</h1>
-      <p>I’ve been running Minecraft servers since 2017. I ran one survival server for more than six years. Over 40,000 players joined. I write <strong>plugins for Paper</strong> and set up Java and Bedrock crossplay on your host.</p>
-      <div class="actions">
-        <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
-        <button class="copy" type="button" hidden>Copy Discord <img src="/img/shipbits/clipboard.svg" width="20" height="20" alt=""></button>
-        <span class="visually-hidden" role="status"></span>
-      </div>
-    </div>
-    <section id="work" aria-labelledby="work-title">
-      <div class="heading">
-        <h2 id="work-title">Selected work</h2>
-        <div class="step" hidden>
-          <button aria-label="Previous project" type="button">←</button>
-          <button aria-label="Next project" type="button">→</button>
+    <div class="intro">
+      <div>
+        <h1>Hi! I’m <a href="https://stimmie.dev/">Stimmie</a>.</h1>
+        <p class="offer">I write custom Minecraft plugins for Paper and fix existing Java plugins.</p>
+        <p>I’ve been running servers since 2017. Over 40,000 players joined the survival server I ran for more than six years.</p>
+        <div class="actions">
+          <a class="pill" href="https://builtbybit.com/conversations/add?to=himitsu">DM on BuiltByBit <span aria-hidden="true">↗</span></a>
+          <button class="copy" type="button" aria-label="Copy Discord username stimmieuwu" hidden>stimmieuwu <img src="/img/shipbits/clipboard.svg" width="20" height="20" alt=""></button>
+          <span class="visually-hidden" role="status"></span>
         </div>
       </div>
-      <span class="visually-hidden" id="project-name" role="status"></span>
-      <div class="rail" role="region" aria-label="Minecraft projects" tabindex="0">
-        <article class="project" id="hearthcraft">
-          <div class="scene">
-            <img src="/img/hearthcraft/161.webp" alt="The sun setting behind a tower on HearthCraft">
-            <h3>HearthCraft</h3>
-          </div>
-          <p>I ran HearthCraft from 2018 to 2025. We reset the mining worlds separately and kept the same main world for nearly six years.</p>
-          <a href="/hearthcraft#gallery">See the world and read player reviews ↗</a>
-        </article>
-        <article class="project" id="crib">
-          <div class="scene">
-            <img src="/img/crib-pond.webp" alt="Lanterns light the pond on The Crib" fetchpriority="high">
-            <h3>The Crib</h3>
-            <div class="demo" role="group" aria-label="Try the teleport history example" hidden>
-              <button type="button" aria-pressed="false">/back 1</button>
-              <button type="button" aria-pressed="false">/back 2</button>
-              <output></output>
-            </div>
-          </div>
-          <p>You teleported from a cave to a shop, then home. How do you get back to the cave?</p>
-          <p>I wrote an EssentialsX add-on for <a href="https://crib.stimmie.dev/">The Crib</a> that saves up to five locations. <code>/back list</code> lets you pick one.</p>
-          <noscript><p>Here, <code>/back 1</code> takes you to the shop and <code>/back 2</code> takes you to the cave.</p></noscript>
-          <a href="#source">Read the Java source and tests ↓</a>
-        </article>
-        <article class="project" id="soupmc">
-          <div class="scene">
-            <img src="/img/soupmc/mob-drops.png" alt="SoupMC’s Mob Drops menu with the cursor on Return" loading="lazy">
-            <h3>SoupMC</h3>
-          </div>
-          <p>I made the sidebar and menus for SoupMC. Players could check the odds of getting an enchanted book before opening a Ballot Bowl.</p>
-          <a href="/img/soupmc/ballot-bowl.png">See the Ballot Bowl preview ↗</a>
-          <a href="/img/soupmc/mob-drops.png">Open Mob Drops ↗</a>
-        </article>
-        <article class="project" id="dlsu">
-          <div class="scene">
-            <img src="/img/dlsu-house.webp" alt="A two-storey house with hanging lanterns and vines on the ID 123 server" loading="lazy">
-            <h3>DLSU ID 123</h3>
-          </div>
-          <p>I was an admin on the Minecraft server for De La Salle University’s ID 123 batch in May 2023.</p>
-          <a href="/img/dlsu-frame.webp">See the house a day earlier ↗</a>
-          <a href="/img/dlsu-house.webp">Open the full screenshot ↗</a>
-        </article>
-        <article class="project" id="what-if">
-          <div class="scene">
-            <img src="/img/what-if.webp" alt="Player-built lettering above the What-If Server landscape">
-            <h3>What-If Server</h3>
-          </div>
-          <p>223 people from my university batch played on this server. That’s a giant Kuromi they built in the sky.</p>
-          <a href="/img/what-if.webp">Open the full screenshot ↗</a>
-        </article>
-      </div>
+      <div class="portrait"><img src="/img/me.webp" width="800" height="990" alt="Stimmie holding a diamond sword"></div>
+    </div>
+    <section id="work" aria-labelledby="work-title">
+      <article id="crib">
+        <a href="https://crib.stimmie.dev/"><img src="/img/crib.webp" alt="Visit The Crib, my Java and Bedrock server" fetchpriority="high"></a>
+        <div id="source">
+          <h2 id="work-title">How I made PvP optional</h2>
+          <p>On <a href="https://crib.stimmie.dev/">The Crib</a>, both players have to type <code>/pvp on</code> before they can hurt each other. For arrows, the plugin checks the shooter’s setting.</p>
+          <p>At spawn, WorldGuard handles the arena separately.</p>
+          <a href="/assets/Pvp.java.txt">Read Pvp.java ↗</a>
+        </div>
+      </article>
     </section>
-    <section class="content" id="samples">
-      <h2>Work samples</h2>
-      <details id="source">
-        <summary>How does /back 2 work?</summary>
-        <p>My add-on gives EssentialsX the location you picked. EssentialsX handles the teleport. A player who can use /back still needs the separate permission to return to a death location.</p>
-        <p>The standalone version passed 11 history checks and 13 checks on Paper 1.21.11 build 127 with EssentialsX 2.22.0. The Paper tests use a simulated player. They check which location EssentialsX receives and stop before the teleport.</p>
-        <p><a href="/assets/CribBack.java.txt">Read CribBack.java</a> or <a href="/assets/CribBack-source.zip" download>download the source and tests (9 KB)</a>.</p>
-        <p><a href="/assets/cribback-checks.txt">Read the test output</a> or <a href="https://builtbybit.com/threads/746407/">see my Paper listing</a>.</p>
+    <section class="content" id="rates">
+      <h2>Rates in USD</h2>
+      <p>Send me your Paper version and an example of what you want players to do. For plugin edits, let me know if you have the source code.</p>
+      <details id="plugin-fixes">
+        <summary>Custom plugins and fixes <span>By quote</span></summary>
+        <p>Sometimes a config change is enough. An SMP owner could see the leaderboards through walls. I turned off <code>see-through</code> on all five displays.</p>
+        <p><a href="https://builtbybit.com/threads/746407/">See my Paper listing on BuiltByBit ↗</a></p>
       </details>
-      <details id="restore">
-        <summary>What did I check after restoring a Paper world?</summary>
-        <p>On December 28, 2026, I placed an emerald block at (1, 261, 1) on a three-by-three gold platform in a local test world.</p>
-        <p>I stopped Paper and archived the overworld. I unpacked it in a second server folder and compared the SHA-256 hashes. All 16 files matched.</p>
-        <p>I started the copy on Paper 1.21.11 and checked each block with a console command. All nine gold blocks and the emerald were still there.</p>
-        <p>This test covered the overworld only. A full server move also needs the other dimensions and plugin data.</p>
-        <p><a href="/assets/restore-check.txt">See the commands and results</a>.</p>
+      <details>
+        <summary>Java and Bedrock crossplay <span>By quote</span></summary>
+        <p>I’ll set up Geyser and Floodgate on your host and help you test both logins. Tell me which devices your friends use. <a href="https://builtbybit.com/threads/681591/">See the crossplay listing ↗</a></p>
+      </details>
+      <details>
+        <summary>Panel installation <span>$25</span></summary>
+        <p>I’ll install Pterodactyl or Pelican on your VPS. The price includes firewall setup and a scheduled backup.</p>
+      </details>
+      <details>
+        <summary>Panel, off-site backups and test restore <span>$90</span></summary>
+        <p>I’ll restore a copy of your world and give you the results and instructions. <a href="#restore">See my restore test.</a></p>
+      </details>
+      <details>
+        <summary>Server migration <span>$180</span></summary>
+        <p>I’ll move your server to a new host. This includes the $90 setup and 30 days of fixes. <a href="https://builtbybit.com/threads/745082/">Compare the packages ↗</a></p>
       </details>
     </section>
     <section class="content" id="reviews">
@@ -232,29 +184,48 @@
       </blockquote>
       <a href="https://builtbybit.com/feedback/141037">Read all four BuiltByBit buyer reviews ↗</a>
     </section>
-    <section class="content" id="rates">
-      <h2>Rates in USD</h2>
-      <p>I quote custom plugins separately. Send me your Paper version and an example of what you want players to do.</p>
-      <details>
-        <summary>I’ll install your server panel for $25.</summary>
-        <p>You rent the VPS separately. You can choose Pterodactyl or Pelican. I’ll configure your firewall and schedule a backup.</p>
+    <section class="content" id="servers">
+      <h2>Servers I’ve worked on</h2>
+      <div class="projects">
+        <article class="project" id="hearthcraft">
+          <img loading="lazy" src="/img/hearthcraft/161.webp" alt="The sun setting behind a tower on HearthCraft">
+          <h3>HearthCraft</h3>
+          <p>I ran HearthCraft from 2018 to 2025. We reset the mining worlds separately and kept the same main world for nearly six years.</p>
+          <a href="/hearthcraft#gallery">Visit the gallery ↗</a>
+        </article>
+        <article class="project" id="soupmc">
+          <img src="/img/soupmc/mob-drops.png" alt="SoupMC’s Mob Drops menu with the cursor on Return" loading="lazy">
+          <h3>SoupMC</h3>
+          <p>I made the sidebar and menus for SoupMC. Players could check the odds of getting an enchanted book before opening a Ballot Bowl.</p>
+          <a href="/img/soupmc/ballot-bowl.png">Ballot Bowl ↗</a>
+          <a href="/img/soupmc/mob-drops.png">Mob Drops ↗</a>
+        </article>
+        <article class="project" id="dlsu">
+          <img src="/img/dlsu-house.webp" alt="A two-storey house with hanging lanterns and vines on the ID 123 server" loading="lazy">
+          <h3>DLSU ID 123</h3>
+          <p>I was an admin on the Minecraft server for De La Salle University’s ID 123 batch in May 2023.</p>
+          <a href="/img/dlsu-frame.webp">Day one ↗</a>
+          <a href="/img/dlsu-house.webp">Full screenshot ↗</a>
+        </article>
+        <article class="project" id="what-if">
+          <img src="/img/what-if.webp" alt="Player-built lettering above the What-If Server landscape">
+          <h3>What-If Server</h3>
+          <p>223 people from my university batch played on this server. That’s a giant Kuromi they built in the sky.</p>
+          <a href="/img/what-if.webp">Full screenshot ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="content" id="samples">
+      <h2>Source and tests</h2>
+      <details id="cribback">
+        <summary>Teleport history for Paper</summary>
+        <p>I wrote a command that saves your last five locations. I tested which location the add-on passes to EssentialsX with a simulated player on Paper 1.21.11. The test stops before the teleport.</p>
+        <p><a href="/assets/CribBack.java.txt">Read CribBack.java</a>, <a href="/assets/CribBack-source.zip" download>download the source and tests</a> or <a href="/assets/cribback-checks.txt">see the results</a>.</p>
       </details>
-      <details>
-        <summary>Panel setup with a test restore costs $90.</summary>
-        <p>I’ll add off-site backups and restore a copy of your world. You’ll get the test results and instructions to do it yourself. <a href="#restore">See a test restore.</a></p>
-      </details>
-      <details>
-        <summary>I’ll move your server to a new host for $180.</summary>
-        <p>You’ll get the panel setup, a test restore and 30 days of fixes. <a href="https://builtbybit.com/threads/745082/">Compare the three packages on BuiltByBit.</a></p>
-      </details>
-      <details id="plugin-fixes">
-        <summary>Can you fix just one plugin?</summary>
-        <p>Yes. One owner could read the spawn leaderboards through walls. I switched the text on all five boards to Minecraft’s text displays and turned off <code>see-through</code>. The owner checked in game and confirmed the fix.</p>
-        <p><a href="#contact">Send me the error and what changed.</a> I’ll check the settings before I quote any code.</p>
-      </details>
-      <details>
-        <summary>Can my Bedrock friends join my Java server?</summary>
-        <p>I can <a href="https://builtbybit.com/threads/681591/">set up crossplay</a> on your host. Tell me which devices they play on. For consoles, tell me the model before you order. If you use a modpack, include its name.</p>
+      <details id="restore">
+        <summary>Overworld restore on Paper 1.21.11</summary>
+        <p>All 16 files matched after I restored the overworld in a second folder. I started the copy and checked that the emerald block and nine gold blocks were still there.</p>
+        <p><a href="/assets/restore-check.txt">See the commands and results ↗</a></p>
       </details>
     </section>
   </main>
@@ -271,42 +242,12 @@
     </div>
   </footer>
   <script>
-    const rail = document.querySelector('.rail');
-    const projects = [...rail.children];
-    const steps = document.querySelector('.step');
-    const distance = () => projects[1].offsetLeft - projects[0].offsetLeft;
-    function showLinkedWork() {
+    function openSample() {
       const target = document.getElementById(location.hash.slice(1));
       if (target?.matches('details')) target.open = true;
-      if (projects.includes(target)) rail.scrollLeft = projects.indexOf(target) * distance();
     }
-    rail.scrollLeft = distance();
-    showLinkedWork();
-    window.addEventListener('hashchange', showLinkedWork);
-    const currentIndex = () => Math.max(0, Math.min(projects.length - 1, Math.round(rail.scrollLeft / distance())));
-    function showCurrent() {
-      const current = currentIndex();
-      projects.forEach((project, i) => { project.inert = i !== current; });
-      document.getElementById('project-name').textContent = projects[current].querySelector('h3').textContent;
-    }
-    showCurrent();
-    rail.addEventListener('onscrollend' in rail ? 'scrollend' : 'scroll', showCurrent);
-    steps.hidden = false;
-    steps.querySelectorAll('button').forEach((button, index) => {
-      button.onclick = () => {
-        const next = (currentIndex() + (index ? 1 : -1) + projects.length) % projects.length;
-        rail.scrollTo({ left: next * distance(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      };
-    });
-
-    const demo = document.querySelector('.demo');
-    demo.hidden = false;
-    demo.querySelectorAll('button').forEach((button, index, choices) => {
-      button.onclick = () => {
-        choices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
-        demo.querySelector('output').textContent = index ? 'You’re back in the cave.' : 'You’re back at the shop.';
-      };
-    });
+    openSample();
+    window.addEventListener('hashchange', openSample);
 
     const copy = document.querySelector('.copy');
     if (navigator.clipboard) {
@@ -315,7 +256,8 @@
         const handle = document.getElementById('handle').textContent;
         try {
           await navigator.clipboard.writeText(handle);
-          copy.textContent = 'Copied!';
+          copy.firstChild.textContent = 'Copied! ';
+          setTimeout(() => { copy.firstChild.textContent = handle + ' '; }, 1800);
           copy.nextElementSibling.textContent = 'Copied ' + handle;
         } catch {
           copy.textContent = handle;
