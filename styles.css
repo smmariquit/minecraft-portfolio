@@ -355,3 +355,29 @@ body:has(.hc-viewer[open]) { overflow: hidden; }
   .options li, .settings > div { grid-template-columns: 1fr; }
   .hc-byline { font-size: .875rem; }
 }
+
+/* Shipbits Mono, github.com/cadornajansen/shipbits (img/shipbits/LICENSE.txt) */
+.dock :is([href="#price"], [href="#prices"], [href="#plans"]) { --icon: url("/img/shipbits/tag.svg"); }
+.dock [href="#servers"] { --icon: url("/img/shipbits/work.svg"); }
+.hc-photos span, .dock [href="#gallery"] { --icon: url("/img/shipbits/image.svg"); }
+.hc-feedback h3 { --icon: url("/img/shipbits/chat.svg"); }
+.hello a[href^="https://m.me/"] { --icon: url("/img/shipbits/send.svg"); }
+.hello a[href^="https://m.me/"] span { display: none; }
+.hc-photos span, .hc-feedback h3, .hello a[href^="https://m.me/"] {
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.hc-photos span::before, .hc-feedback h3::before, .hello a[href^="https://m.me/"]::before,
+.dock a[href^="#"]:not([href="#top"], [href="#world"])::before {
+  content: ""; flex: none; width: 1.25em; height: 1.25em;
+  background: var(--icon) center / contain no-repeat;
+}
+.dock a { display: flex; gap: .35rem; }
+@media (max-width: 30rem) {
+  .dock a::before { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock a::before, .hello a::before, .hc-photos span::before { transition: transform .18s ease-out; }
+  .dock a:is(:hover, :focus-visible)::before { transform: rotate(-12deg); }
+  .hello a:is(:hover, :focus-visible)::before { transform: translate(2px, -2px); }
+  .hc-photos a:is(:hover, :focus-visible) span::before { transform: scale(1.15); }
+}
